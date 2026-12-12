@@ -1111,3 +1111,36 @@ so the e2e overlay pins the named volumes: otherwise an e2e run on such a host w
 start a second Postgres on the live data directory. The same move left the old media
 volume unused, which `docker-clean` then treated as an orphan, so it now spares media
 by name as it did pgdata. See [operations.md](operations.md).
+
+## The product site is its own pnpm project, not a workspace member
+
+`apps/site` (Astro) was first added to the root workspace. Sharing the lockfile let
+pnpm dedupe Astro's dependencies with the web app's, which moved the app's vite from
+8.2 to 8.4 and its rolldown from 1.2 to 1.4, and made the web image's `pnpm fetch`
+download Astro, wrangler and workerd for nothing. So the site has its own
+`pnpm-workspace.yaml` and `pnpm-lock.yaml`: adding or updating a site dependency
+cannot touch the app's build, and the Docker context (an allowlist) never sees it.
+The cost is a second install (`pnpm -C apps/site install`), which CI, the release
+task and the mise tasks do explicitly. See
+[features/product-site.md](features/product-site.md).
+
+## The product site carries a copy of the APK sidecar
+
+The sidecar that publishes an Android build is gitignored deploy state, and the site
+is built in CI from the repository, so it could not read it. Asking
+`/api/app/android` at build time would make the build depend on the live server and
+still need a rebuild per publish. Instead `apk-publish` copies the sidecar into
+`apps/site/src/release.json`, and committing it publishes the site. The copy keeps
+the sidecar's shape and its `r2.goal.arzaroth.com` URL, and the site maps the host to
+`r2.nostragoalus.marcdown.dev` itself, so the day the publish task moves to the new
+domain the same file still works. See
+[features/product-site.md](features/product-site.md).
+
+## The site deploys from a GitHub-hosted runner
+
+The sibling MarcDown sites deploy from the self-hosted runner. This repository is
+public, and the organisation's runner group refuses public repositories, as it should:
+a self-hosted runner on a public repo runs whatever a fork's pull request contains. So
+`site.yml` and the site job of `ci.yml` use `ubuntu-latest`, like the rest of this
+repo's CI, which also spares the site the wasm fallback the old runner's CPU needs for
+Astro's compiler.

@@ -32,6 +32,9 @@ build.
   published build.
 - Publishing is therefore an upload plus a few hundred bytes copied: no image
   rebuild, no redeploy, no restart.
+- The same task copies the sidecar to `apps/site/src/release.json`, which the
+  [product site](product-site.md) is built from. Committing that file and pushing
+  `master` is what updates the download on `nostragoalus.marcdown.dev`.
 
 ## Serving it
 
@@ -76,6 +79,11 @@ behind the custom domain `r2.goal.arzaroth.com`, and the deploy copies only the
 sidecar - a few hundred bytes naming the build. Serving ~90 MB per download out of
 the app process was the problem; a bucket has no origin to exhaust and R2 charges
 nothing for egress.
+
+The bucket has a second custom domain, `r2.nostragoalus.marcdown.dev`, which the
+product site links. The sidecar, the server's `ANDROID_BUCKET_HOST` and the publish
+task still use `r2.goal.arzaroth.com`, which stays attached for good because shipped
+builds follow it. Moving them is in [TODO.md](../../TODO.md).
 
 The publish is deliberate about ordering, the same shape as yaek's
 `tools/deploy_site.sh`: upload to a dot-prefixed name, check the uploaded size,
@@ -147,4 +155,5 @@ The publish date renders as its ISO day so the server and the browser agree.
 - [apps/web-nuxt/app/components/AndroidAppCard.vue](../../apps/web-nuxt/app/components/AndroidAppCard.vue)
 - [apps/web-nuxt/tests/e2e/android-download.e2e.ts](../../apps/web-nuxt/tests/e2e/android-download.e2e.ts)
 - [apps/mobile-flutter/.mise.toml](../../apps/mobile-flutter/.mise.toml) (`apk-publish`)
+- [apps/site/src/release.json](../../apps/site/src/release.json) (the product site's copy of the sidecar)
 - [apps/web-nuxt/compose.yaml](../../apps/web-nuxt/compose.yaml) (the `/data/downloads` bind mount)

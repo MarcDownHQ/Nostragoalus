@@ -98,6 +98,7 @@ use the indexes.
 | [wrapped.md](features/wrapped.md) | Tournament Wrapped: post-final recap deck + shareable summary card. |
 | [easter-eggs.md](features/easter-eggs.md) | MLP skins, pony reactions, the Klingon locale. |
 | [mobile-app.md](features/mobile-app.md) | The native Flutter client: layout, the three generated mirrors, its own gate and how it is weaker. |
+| [product-site.md](features/product-site.md) | The static product site at nostragoalus.marcdown.dev (`apps/site`), what it reads from the app, and how it deploys. |
 
 ## Find by question
 
@@ -127,6 +128,7 @@ use the indexes.
 | How does the Flutter client stay in step with the server's API and scoring? | [architecture/cross-stack-contract.md](architecture/cross-stack-contract.md) |
 | How do I run or gate the Flutter mobile app? | [features/mobile-app.md](features/mobile-app.md) |
 | How do people get the Android app, and how do I publish a new APK? | [features/app-downloads.md](features/app-downloads.md) |
+| Where is the product site, and how does it get published? | [features/product-site.md](features/product-site.md) |
 
 ## Maintaining the brain
 

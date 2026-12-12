@@ -18,6 +18,12 @@ pnpm workspace. The paths below are relative to the repo root unless noted.
   `apps/mobile-flutter` (needs a system libsodium + an Android SDK). See
   `apps/mobile-flutter/README.md`, feature status in `PARITY.md`, and
   `brain/features/mobile-app.md`.
+- `apps/site/` - the static product site (Astro) published to
+  `nostragoalus.marcdown.dev` as a Cloudflare Worker by `.github/workflows/site.yml`.
+  NOT a member of the root pnpm workspace: it has its own lockfile, so install and
+  run it with `pnpm -C apps/site ...`. It is built from `shared/i18n-json`, the
+  showcase screenshots and the brand mark, so changing those changes the site. Its
+  gate: `pnpm -C apps/site gate`. See `brain/features/product-site.md`.
 - `shared/` - cross-app, language-neutral DATA only (consumed by both apps):
   `shared/contracts-openapi/` (the emitted OpenAPI snapshot), `shared/parity-json/`
   (golden vectors), `shared/i18n-json/` (locale JSON; the app reads it via the
@@ -31,7 +37,8 @@ pnpm workspace. The paths below are relative to the repo root unless noted.
 ## Hard rules
 
 - Dependencies change through `pnpm add/remove/update` only (in `apps/web-nuxt`,
-  the workspace member) - never hand-edit `package.json`.
+  the workspace member, or in `apps/site`, which has its own lockfile) - never
+  hand-edit `package.json`.
 - DB schema changes go through `apps/web-nuxt/db/app-schema.ts` +
   `pnpm -C apps/web-nuxt db:generate` - never hand-write migration SQL into
   `apps/web-nuxt/drizzle/`.
@@ -56,6 +63,11 @@ pnpm workspace. The paths below are relative to the repo root unless noted.
   steps separately. The 98% gate covers `apps/web-nuxt/{server/utils,shared,app/utils}`
   (not `apps/web-nuxt/server/api` routes or pages) - that's why logic lives in services: keep
   routes/pages thin enough to not need direct coverage.
+- A change to `apps/site`, or to what it is built from (`shared/i18n-json`,
+  `apps/web-nuxt/public/showcase`, `apps/web-nuxt/public/brand/mark.svg`), also
+  passes the site gate: `pnpm -C apps/site install --frozen-lockfile && pnpm -C
+  apps/site gate`. A change to what the app stores about a user or which third
+  parties it contacts updates the site's privacy page (`apps/site/src/privacy.ts`).
 - Every user-facing feature ships with an end-to-end test alongside its unit +
   component tests: a Playwright spec in `apps/web-nuxt/tests/e2e/*.e2e.ts` covering the feature's
   main path through the real UI, green via `mise run e2e` (the isolated, disposable

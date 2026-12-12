@@ -2,8 +2,8 @@
 
 How the app is built, run locally, tested, released, and deployed. Task runner is
 **mise**, in three layers: the root `.mise.toml` (the compose stacks, with
-`COMPOSE_FILE=apps/web-nuxt/compose.yaml` in its `[env]`) + `mise-tasks/` (release,
-backups, admin/roadmap scripts); `apps/web-nuxt/.mise.toml` (the web gate and
+`COMPOSE_FILE=apps/web-nuxt/compose.yaml` in its `[env]`, and the product site
+tasks) + `mise-tasks/` (release, backups, admin/roadmap scripts); `apps/web-nuxt/.mise.toml` (the web gate and
 scripts, pinned to that dir via `config_root`); `apps/mobile-flutter/.mise.toml`
 (the Flutter toolchain and gate). Orchestration is **Docker Compose**.
 
@@ -19,6 +19,9 @@ scripts, pinned to that dir via `config_root`); `apps/mobile-flutter/.mise.toml`
 | `mise run logs` / `logs-dev` | Follow built-app / HMR logs |
 | `mise run psql` | psql into the db container |
 | `mise run e2e` | Browser e2e (Playwright): predict/finalize/leaderboard + mail + SSO against the isolated `ng-e2e-<worktree>` stack (`e2e-up` / `e2e-down` bring up and drop its own DB/maildev/keycloak); see `apps/web-nuxt/tests/e2e/README.md` |
+| `mise run site` | Dev server of the product site (`apps/site`, Astro); see [features/product-site.md](features/product-site.md) |
+| `mise run site-check` | The product site gate: `astro check` + manifest tests + build + scan of the built pages |
+| `mise run site-deploy` | `site-check`, then `wrangler deploy` to `nostragoalus.marcdown.dev` (needs `CLOUDFLARE_API_TOKEN`); CI does it on every push to `master` |
 | `mise run e2e-bun` | Same Playwright suite, but the app runs under the **Bun** runtime (`prod-bun` target, `compose.e2e-bun.yaml`, stack via `e2e-up-bun`) - so CI can cover Bun; Node e2e is unchanged |
 
 Web-app tasks (`apps/web-nuxt/.mise.toml`, run in that dir whatever the cwd):
@@ -35,7 +38,7 @@ Web-app tasks (`apps/web-nuxt/.mise.toml`, run in that dir whatever the cwd):
 Mobile tasks (`apps/mobile-flutter/.mise.toml`): `gate` (stale-checks + analyze +
 tests + parity + debug APK), `parity`, `gen-models`, `i18n-sync`, `integration`,
 `e2e-seed` / `e2e` (against the root `e2e-up` stack), `apk-publish` (release APK to
-R2 + the sidecar). See [features/mobile-app.md](features/mobile-app.md) and
+R2 + the sidecar + the product site's copy of it). See [features/mobile-app.md](features/mobile-app.md) and
 [features/app-downloads.md](features/app-downloads.md).
 
 Worktree previews need `apps/web-nuxt/.env` copied from the main checkout, or auth 500s on the
@@ -119,6 +122,23 @@ The build is last on purpose: the SSR/rollup pass catches unresolved-import link
 errors the others miss. Beware zsh pipelines masking exit codes. See
 [architecture/testing.md](architecture/testing.md).
 
+The product site has a gate of its own, `pnpm -C apps/site gate` (`mise run
+site-check`), with its own install (`pnpm -C apps/site install --frozen-lockfile`:
+it is not in the root workspace). Run it after touching `apps/site`,
+`shared/i18n-json`, the showcase screenshots or the brand mark, which the site is
+built from. `ci.yml` runs both gates on every commit, as two jobs.
+
+## Hosting
+
+| What | Where | Published by |
+|---|---|---|
+| The game (`goal.arzaroth.com`) | The compose stack on the owner's host, behind Caddy | `mise run deploy`, by the owner |
+| The product site (`nostragoalus.marcdown.dev`) | Cloudflare, assets-only Worker `nostragoalus-site` | `.github/workflows/site.yml` on every push to `master`, or `mise run site-deploy` |
+| The Android APK | R2 bucket `nostragoalus`, on `r2.goal.arzaroth.com` (the server and shipped builds name it, it stays) and `r2.nostragoalus.marcdown.dev` (the product site links it) | `mise -C apps/mobile-flutter run apk-publish` |
+
+The site workflow needs the repo secrets `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID`.
+
 ## Releases
 
 `mise run release <x.y.z>` (optionally `--dry-run`):
@@ -133,7 +153,8 @@ errors the others miss. Beware zsh pipelines masking exit codes. See
    translations are out of step. See [architecture/i18n.md](architecture/i18n.md).
 3. Bump `apps/web-nuxt/package.json` (jq; the root `package.json` is the workspace
    shell and carries no version).
-4. Run the full gate with `CI=true` (`pnpm -C apps/web-nuxt ...`).
+4. Run the full gate with `CI=true` (`pnpm -C apps/web-nuxt ...`), then the product
+   site gate, because the push in step 5 publishes the site from the same tree.
 5. Commit `chore(release): x.y.z`, annotated tag `vx.y.z`, push
    `master --follow-tags`.
 
