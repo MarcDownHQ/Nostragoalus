@@ -24,6 +24,17 @@ void main() {
     expect(publish, contains('tool/pubspec_version.sh apk-publish'));
   });
 
+  test('the product site gets the sidecar, after it is written', () {
+    final publish = _task('apk-publish');
+    final sidecar = publish.indexOf(r'"$out/nostragoalus.apk.json"');
+    final site = publish.indexOf(r'cp "$out/nostragoalus.apk.json" "$site"');
+
+    expect(publish, contains('/../site/src/release.json'));
+    expect(site, isNot(-1),
+        reason: 'without the copy the site keeps offering the previous build');
+    expect(site, greaterThan(sidecar));
+  });
+
   test('the iOS release build stamps the same APP_VERSION', () {
     final ipa = _task('ipa');
 

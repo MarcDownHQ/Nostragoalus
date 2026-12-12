@@ -119,7 +119,7 @@ flutter test integration_test/main_path_test.dart integration_test/account_delet
 """
 
 [tasks.apk-publish]
-description = "Build the release APK, publish it to the R2 bucket, and write the sidecar the website reads (apps/web-nuxt/downloads)"
+description = "Build the release APK, publish it to the R2 bucket, and write the sidecar the website reads (apps/web-nuxt/downloads) plus the product site's copy (apps/site/src/release.json)"
 dir = "{{ config_root }}/app"
 run = """
 set -euo pipefail
@@ -248,6 +248,13 @@ mv -f "$out/.nostragoalus.apk.json.new" "$out/nostragoalus.apk.json"
 echo "== sidecar -> $out/nostragoalus.apk.json"
 cat "$out/nostragoalus.apk.json"
 echo "== copy ONLY that sidecar to the host; the APK belongs in the bucket now."
+# The product site (apps/site) is static and cannot ask the server which build is
+# out, so it carries its own copy of the record. Written last, like the sidecar:
+# the page must not name an object before it is in the bucket.
+site="{{ config_root }}/../site/src/release.json"
+cp "$out/nostragoalus.apk.json" "$site"
+echo "== site manifest -> $site"
+echo "== commit it and push master: site.yml then publishes nostragoalus.marcdown.dev."
 """
 
 # macOS + Xcode only, signed in to the Apple team the Runner project names.
