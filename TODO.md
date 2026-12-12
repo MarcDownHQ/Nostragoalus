@@ -3,6 +3,36 @@
 Deferred work, queued behind feature development.
 Feature backlog with design notes lives in [ROADMAP.md](ROADMAP.md).
 
+## Product site (deferred from the feature-treatment review)
+
+- [ ] **Publish the APK through the new bucket domain**: `apk-publish`
+      (`NG_R2_BASE`), the sidecar's `url` and the server's `ANDROID_BUCKET_HOST`
+      (`apps/web-nuxt/server/utils/app-download/service.ts`) still use
+      `r2.goal.arzaroth.com`; only the product site links
+      `r2.nostragoalus.marcdown.dev`. Order matters: the server has to accept both
+      hosts and be deployed before the task writes the new one, or the sidecar reads
+      as "no build published". The old domain stays attached either way, shipped
+      builds follow it. `apps/site/scripts/release.mjs` already accepts both.
+- [ ] **Privacy page in the other four locales**: `apps/site/src/privacy.ts` is
+      English only, and the translated home pages say so. It is legal-adjacent prose,
+      so it wants a human translation, not a machine one.
+- [ ] **The app does not link the product site**: neither `/about` nor the footer
+      mention `nostragoalus.marcdown.dev`, and the app itself has no privacy page; a
+      footer link to the site's `/privacy/` would give it one.
+- [ ] **`about.e2eeText` in French has no accents** ("cles verifiee" in
+      `shared/i18n-json/fr.json`). It was only a line on `/about`, now it is body copy
+      on the site's `/fr/`. Fixing it means re-running the mobile `i18n-sync`.
+- [ ] **`androidApp.text` says "built from this repository"**, which has no referent
+      on the product site (nor much of one on `/about`).
+- [ ] **No data export**: the privacy page tells people to write in for a copy of
+      their data. A self-service export on `/account` would make that sentence go.
+- [ ] **Deploy secret is a repo secret**: anyone with write access can dispatch
+      `site.yml`. The `deploy` job is skipped off `master`, but a GitHub environment
+      with a master-only deployment rule is the real gate once there is a second
+      committer.
+- [ ] **No sitemap or robots.txt** on the site (`@astrojs/sitemap` would do), and no
+      print stylesheet: the hero and the scoring band print light text on nothing.
+
 ## Archived remembered competition (deferred from the feature-treatment review)
 
 - [ ] **Mobile app keeps an archived competition selected**: the web now ignores
