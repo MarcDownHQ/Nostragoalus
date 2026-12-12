@@ -116,6 +116,9 @@ the code. Grouped by area.
 
 ## Technical
 
+- **Product site** - the static pages at `nostragoalus.marcdown.dev` (`apps/site`),
+  as opposed to "the site" or "the website", which in older docs mean the game at
+  `goal.arzaroth.com` ([features/product-site.md](features/product-site.md)).
 - **Floodlit** - the mobile app's design system ([features/mobile-app.md](features/mobile-app.md)):
   a night ground lit by two glows, chalk hairline **panels** instead of card
   stacks, and the **scoreboard face** (Barlow Condensed, tabular figures, via

@@ -58,7 +58,7 @@ If the task dies mid-gate it leaves the CHANGELOG/package.json bump uncommitted:
 
 The task: moves `[Unreleased]` into a dated `## [x.y.z]` section, bumps
 `package.json`, runs the full gate (typecheck + unit coverage + component
-tests), commits `chore(release): x.y.z`, creates annotated tag `vx.y.z`, and
+tests + build, then the product site gate `pnpm -C apps/site gate`), commits `chore(release): x.y.z`, creates annotated tag `vx.y.z`, and
 pushes with `--follow-tags`.
 
 ## 4. Verify

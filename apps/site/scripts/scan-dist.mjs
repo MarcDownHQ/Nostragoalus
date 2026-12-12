@@ -37,8 +37,15 @@ for (const file of walk(dist).filter((path) => path.endsWith('.html'))) {
   if (/<script/i.test(html)) {
     failures.push(`${name}: carries a script, which the Content-Security-Policy in _headers blocks`);
   }
-  if (html.includes('—')) {
+  if (/<style|\sstyle=/i.test(html)) {
+    failures.push(`${name}: carries an inline style, which the Content-Security-Policy in _headers blocks`);
+  }
+  if (html.includes('\u2014')) {
     failures.push(`${name}: contains an em-dash`);
+  }
+  const raw = html.replace(/<[^>]*>/g, ' ').match(/\{[\w']+\}|@[:.]\w|\s\|\s/);
+  if (raw) {
+    failures.push(`${name}: prints vue-i18n syntax as text ("${raw[0].trim()}"): the site does not interpret it`);
   }
   if (html.includes(legacyHost)) {
     failures.push(`${name}: links ${legacyHost} instead of the marcdown.dev bucket domain`);

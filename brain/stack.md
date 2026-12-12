@@ -99,6 +99,14 @@ Sources of truth: `apps/web-nuxt/package.json`, `pnpm-workspace.yaml`,
 - **mise** task runner (`.mise.toml` + `mise-tasks/`). See
   [operations.md](operations.md).
 
+## Product site
+
+- **Astro** 7.4.13 (static output, no client script), **@astrojs/check** 0.9.12,
+  TypeScript 5.9, fonts from Fontsource (Marcellus, Figtree). Its own lockfile in
+  `apps/site`, apart from the web app's.
+- **Cloudflare Workers static assets**, deployed with **wrangler** 4.167.0. The APK
+  bucket is Cloudflare **R2**. See [features/product-site.md](features/product-site.md).
+
 ## Mobile (Flutter)
 
 - **Flutter** 3.44.6 / **Dart** 3.12.2, pinned in `apps/mobile-flutter/.mise.toml`

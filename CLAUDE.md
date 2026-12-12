@@ -24,7 +24,8 @@ pnpm workspace. The paths below are relative to the repo root unless noted.
   run it with `pnpm -C apps/site ...`. It is built from `shared/i18n-json`, the
   showcase screenshots and the brand mark, so changing those changes the site. Its
   gate: `pnpm -C apps/site gate`. See `brain/features/product-site.md`.
-- `shared/` - cross-app, language-neutral DATA only (consumed by both apps):
+- `shared/` - cross-app, language-neutral DATA only (consumed by both apps, and
+  `shared/i18n-json` by the product site too):
   `shared/contracts-openapi/` (the emitted OpenAPI snapshot), `shared/parity-json/`
   (golden vectors), `shared/i18n-json/` (locale JSON; the app reads it via the
   `apps/web-nuxt/i18n/locales` symlink). Do NOT confuse this with the TS

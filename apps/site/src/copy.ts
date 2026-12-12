@@ -98,7 +98,7 @@ export const tiers = [
   { points: 0, key: 'miss' },
 ] as const;
 
-export const shotKeys = ['fixtures', 'match', 'bracket', 'map', 'ranking', 'team', 'bot', 'leagues'] as const;
+export const shotKeys = ['fixtures', 'match', 'ranking', 'bot', 'leagues', 'bracket', 'map', 'team'] as const;
 
 export function localPath(lang: Lang, path: string): string {
   return lang === defaultLang ? path : `/${lang}${path}`;

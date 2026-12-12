@@ -27,7 +27,7 @@ const home = localPath(copy.lang, '/');
     {
       translated && (
         <details class="languages">
-          <summary aria-label={copy.language}>
+          <summary aria-label={`${copy.language}: ${names[copy.lang]}`}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="9" />
               <path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" />

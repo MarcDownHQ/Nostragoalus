@@ -28,12 +28,17 @@ test('a url off the bucket, over http or naming another version is refused', () 
   assert.equal(problems({ ...good, url: 'http://r2.goal.arzaroth.com/apk/nostragoalus-1.0.2.apk' }).length, 1);
   assert.equal(problems({ ...good, url: 'https://r2.goal.arzaroth.com/apk/nostragoalus-1.0.1.apk' }).length, 1);
   assert.equal(problems({ ...good, url: 'https://r2.goal.arzaroth.com/apk/nostragoalus-1.0.2.apk?x=1' }).length, 1);
+  assert.equal(problems({ ...good, url: 'https://evil.example@r2.goal.arzaroth.com/apk/nostragoalus-1.0.2.apk' }).length, 1);
+  assert.equal(problems({ ...good, url: 'https://r2.goal.arzaroth.com:8443/apk/nostragoalus-1.0.2.apk' }).length, 1);
+  assert.equal(problems({ ...good, url: 'https://r2.goal.arzaroth.com/x/../apk/nostragoalus-1.0.2.apk' }).length, 1);
 });
 
 test('a truncated manifest is refused field by field', () => {
   assert.equal(problems({ ...good, sha256: 'abc' }).length, 1);
   assert.equal(problems({ ...good, sizeBytes: 0 }).length, 1);
   assert.equal(problems({ ...good, builtAt: 'yesterday' }).length, 1);
+  assert.equal(problems({ ...good, builtAt: '<b> 1 Jan 2020' }).length, 1);
+  assert.equal(problems({ ...good, version: '1.0.2/../x' }).length, 2);
   assert.equal(problems({ version: '1.0.2' }).length, 4);
 });
 

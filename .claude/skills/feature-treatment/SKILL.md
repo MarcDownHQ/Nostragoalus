@@ -96,6 +96,9 @@ pnpm exec nuxt typecheck
 mise run changelog check  # translated changelogs mirror CHANGELOG.md (all locales)
 pnpm test:coverage        # >=98% branches (server/utils, shared, app/utils)
 pnpm test:components      # Nuxt-runtime component/composable tests
+# only if the feature touched apps/site, shared/i18n-json, the showcase
+# screenshots or the brand mark (the product site is built from them):
+pnpm -C apps/site install --frozen-lockfile && pnpm -C apps/site gate
 ```
 New branches you added (services, reorder/edge cases) must be covered or the
 coverage gate fails. If the feature touched `CHANGELOG.md`, the same entries

@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://nostragoalus.marcdown.dev',
   trailingSlash: 'always',
+  build: { inlineStylesheets: 'never' },
   vite: {
     server: { fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))] } },
   },

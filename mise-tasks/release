@@ -4,7 +4,7 @@
 #USAGE flag "--dry-run" help="Preview the release without writing, committing or pushing"
 
 # Move [Unreleased] into a dated version section, bump package.json, run the gate
-# (typecheck + coverage + component tests), commit, tag, push. Plain shell; the
+# (typecheck + coverage + component tests + build, then the product site's), commit, tag, push. Plain shell; the
 # only structured-text edits delegate out - jq for package.json, the `changelog`
 # mise task for the [Unreleased] move (both far less brittle than sed/awk here).
 set -euo pipefail

@@ -9,7 +9,9 @@ coverage is scoped, and the test harness for services and components.
 steps; run them individually when iterating (beware zsh pipelines masking exit
 codes - check steps separately or `set -o pipefail`).
 `.github/workflows/ci.yml` and `mise run release` both run the same four steps
-in order. The `pnpm` scripts run from `apps/web-nuxt` (or
+in order, then the product site's own gate (`pnpm -C apps/site gate`: a second job
+in CI, a last step in the release; see
+[../features/product-site.md](../features/product-site.md)). The `pnpm` scripts run from `apps/web-nuxt` (or
 `pnpm -C apps/web-nuxt <script>`):
 
 1. `pnpm typecheck` - Nuxt/vue-tsc type check.

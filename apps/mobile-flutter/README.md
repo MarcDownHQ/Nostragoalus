@@ -242,7 +242,10 @@ Not installed - propose it before adding it.
 
 `mise -C apps/mobile-flutter run apk-publish` builds the release APK, stamps it
 with the web app's release version, uploads it to the R2 bucket the site points
-at, and writes the sidecar the site reads. It needs **rclone with an
+at, and writes the sidecar the site reads. It also copies that sidecar to
+`apps/site/src/release.json`: commit that file and push `master`, or the product
+site (`nostragoalus.marcdown.dev`) keeps offering the previous build and the next
+release stops on a dirty tree. It needs **rclone with an
 `r2-nostragoalus` remote configured** (`rclone config`); `NG_R2_REMOTE` and
 `NG_R2_BASE` override the remote and its public base. Only the sidecar goes to
 the web host, never the APK.

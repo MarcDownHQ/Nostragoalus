@@ -38,6 +38,11 @@ left) and `/tlh/`. The few strings the app has no key for (the navigation labels
 the skip link, the privacy link) live in `src/copy.ts`, not in `shared/i18n-json`,
 which stays the app's.
 
+The site prints the locale strings as they are. It fills `{n}` in `androidApp.size`
+and interprets nothing else of vue-i18n, so a string it reads must stay free of
+other placeholders, `|` plural forms and `@:` links. The scan of the built pages
+fails on any that slips through.
+
 The privacy page is English only (`src/privacy.ts`). The translated pages link to it
 and say which language it is in.
 
@@ -62,12 +67,15 @@ push `master`.
 - An assets-only Cloudflare Worker, `nostragoalus-site`, in the MarcDown account,
   with the custom domain `nostragoalus.marcdown.dev` (`apps/site/wrangler.jsonc`,
   wrangler pinned to 4.167.0). No Worker script.
-- `.github/workflows/site.yml` gates, builds and runs `wrangler deploy` on every push
-  to `master`, and on demand. It has no path filter, because the pages are built from
-  files outside `apps/site`.
-- The repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` authorise it.
-  `mise run site-deploy` does the same by hand with `CLOUDFLARE_API_TOKEN` in the
-  environment.
+- `.github/workflows/site.yml` runs on every push to `master`, and on demand. It has
+  no path filter, because the pages are built from files outside `apps/site`. Two
+  jobs: `build` gates and builds with no secret and hands `dist` over as an artifact;
+  `deploy` installs without running any install script and runs `wrangler deploy`, so
+  nothing the build executed shares a machine with the token. `deploy` is skipped on
+  any ref but `master`.
+- The repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` authorise it
+  (the account id is also in `wrangler.jsonc`, the same value). `mise run site-deploy`
+  does the same by hand with `CLOUDFLARE_API_TOKEN` in the environment.
 - The R2 bucket `nostragoalus` answers on `r2.goal.arzaroth.com` and on
   `r2.nostragoalus.marcdown.dev`. The first stays for good: shipped builds and the
   server name it.
@@ -76,14 +84,21 @@ push `master`.
 
 `pnpm -C apps/site gate` (or `mise run site-check`) runs `astro check`, the manifest
 tests (`node --test`), the build, then `scripts/scan-dist.mjs` over the built pages:
-every page exists, none carries a script, an em-dash or the old bucket host, every
-internal link resolves, and each home page has the download link and the digest.
+every page exists, none carries a script, an inline style, an em-dash, raw vue-i18n
+syntax or the old bucket host, every internal link resolves, and each home page has
+the download link and the digest.
+
+There is no Playwright spec for it under `apps/web-nuxt/tests/e2e`: that suite drives
+the app on the compose stack, and the site has no behaviour to drive (no script, no
+form, no state). The scan is its end-to-end check.
 
 ## The privacy page is a description of the app
 
 `src/privacy.ts` says what the game stores (account, sessions with IP address and
-browser, picks), what the server can and cannot read of the chat, which third parties
-the browser and the server contact, and that nothing tracks anyone. A change to any of
+browser, picks), who can see it (public rankings and profiles, the public prediction
+ledger, the prize-holder email export), what the server can and cannot read of the
+chat, which third parties the browser and the server contact, what deleting an account
+removes and what it leaves, and that nothing tracks anyone. A change to any of
 that in the app has to change this page and `policyDate` in `src/copy.ts`.
 
 ## Sources

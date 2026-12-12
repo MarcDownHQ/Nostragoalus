@@ -5,7 +5,7 @@ naDev Nostragoalus choHmey potlh Hoch qonlu'.
 
 ## [Unreleased]
 
-### Added
+### chelpu'
 
 - DaH Nostragoalus Daq chu' tu'lu': nostragoalus.marcdown.dev. Quj 'ang, mIllogh 'ang, Android De'wI'Hom nob, pegh navvam je. vagh Hol. pegh nav: DIvI' Hol neH. Quj'e' goal.arzaroth.comDaq ratlh.
 
