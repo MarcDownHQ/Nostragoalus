@@ -1,9 +1,5 @@
 name: site
 
-# Publishes apps/site to nostragoalus.marcdown.dev, an assets-only Cloudflare
-# Worker. Every push to master, because the pages are built from files outside
-# apps/site too (shared/i18n-json, the showcase screenshots, the brand mark) and
-# a path filter that forgot one would leave the site stale with nothing red.
 on:
   push:
     branches: [master]
@@ -41,9 +37,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # A job of its own so that nothing the build ran shares a machine with the
-  # token: the dependencies' install scripts and the build happen above, and
-  # here the install runs no script and only wrangler is executed.
   deploy:
     needs: build
     if: github.ref == 'refs/heads/master'

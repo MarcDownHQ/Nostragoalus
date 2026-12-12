@@ -3,10 +3,6 @@
 #USAGE arg "<version>" help="Semver to release, e.g. 0.13.0"
 #USAGE flag "--dry-run" help="Preview the release without writing, committing or pushing"
 
-# Move [Unreleased] into a dated version section, bump package.json, run the gate
-# (typecheck + coverage + component tests + build, then the product site's), commit, tag, push. Plain shell; the
-# only structured-text edits delegate out - jq for package.json, the `changelog`
-# mise task for the [Unreleased] move (both far less brittle than sed/awk here).
 set -euo pipefail
 
 version="${usage_version:-}"
@@ -61,8 +57,6 @@ pnpm -C apps/web-nuxt test:components
 # Build last: catches SSR/rollup link errors (e.g. unresolved imports) that
 # typecheck and the unit/component suites miss, so a release tag always builds.
 pnpm -C apps/web-nuxt build
-# The push below publishes the product site from this tree (site.yml), and the
-# site reads the locale files and screenshots the web app owns.
 pnpm -C apps/site install --frozen-lockfile
 pnpm -C apps/site gate
 

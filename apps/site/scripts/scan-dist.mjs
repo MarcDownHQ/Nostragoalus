@@ -78,7 +78,7 @@ for (const [file, html] of documents) {
   if (/="data:|url\(data:/i.test(html)) {
     failures.push(`${name}: embeds a data: resource, which the Content-Security-Policy in _headers blocks`);
   }
-  if (html.includes('—')) {
+  if (html.includes('\u2014')) {
     failures.push(`${name}: contains an em-dash`);
   }
   const raw = html.match(/[{}|]|@[:.]\w/);

@@ -38,10 +38,6 @@ jobs:
       - name: production build
         run: pnpm -C apps/web-nuxt build
 
-  # The product site (apps/site) has its own lockfile and its own gate. It is
-  # checked on every commit because it reads files the web app owns: a locale
-  # key renamed in shared/i18n-json or a screenshot dropped from the showcase
-  # keeps the job above green and breaks the site.
   site:
     runs-on: ubuntu-latest
     steps:
