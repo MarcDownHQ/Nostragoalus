@@ -47,7 +47,7 @@ early on). Back to the root map: [../BRAIN.md](../BRAIN.md).
 | [Tournament Wrapped](wrapped.md) | Post-final personal recap: story-slide deck + shareable summary card | 2.15.0 | `server/utils/wrapped/service.ts`, `WrappedDeck.vue`, `server/utils/share/wrapped-*` |
 | [Easter eggs](easter-eggs.md) | Konami "My Little Prono" skins, pony reactions, Klingon locale | hidden | `app/utils/skins.ts`, `public/skins/*`, `ng-skin` cookie |
 | [Mobile app](mobile-app.md) | Native Flutter client on the same public API + WS hub (~50 screens); generated models, mirrored locales/KATs, its own weaker by-hand gate | 4.6.0 | `apps/mobile-flutter/{app,parity}`, `PARITY.md`, `app/tool/sync_shared.sh` |
-| [Product site](product-site.md) | The static site at nostragoalus.marcdown.dev: pitch, screenshots, the Android download and a privacy page, built from the app's locale files and deployed as a Cloudflare Worker | - | `apps/site/*`, `.github/workflows/site.yml` |
+| [Product site](product-site.md) | The static site at nostragoalus.marcdown.dev: pitch, screenshots, the Android download and a privacy page, built from the app's locale files and deployed as a Cloudflare Worker | 5.4.0 | `apps/site/*`, `.github/workflows/site.yml` |
 
 ## Cross-cutting architecture
 
