@@ -38,6 +38,25 @@ jobs:
       - name: production build
         run: pnpm -C apps/web-nuxt build
 
+  # The product site (apps/site) has its own lockfile and its own gate. It is
+  # checked on every commit because it reads files the web app owns: a locale
+  # key renamed in shared/i18n-json or a screenshot dropped from the showcase
+  # keeps the job above green and breaks the site.
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: corepack enable
+      - run: pnpm -C apps/site install --frozen-lockfile
+
+      - name: types, manifest tests, build and output scan
+        run: pnpm -C apps/site gate
+
 # Deliberately not here:
 #
 #   e2e / e2e-bun   Playwright against the compose stack (Postgres, maildev,

@@ -95,3 +95,16 @@ depends = ["e2e-up-bun"]
 # endpoints and features are verified correct under Bun). Retries let a
 # pass-on-retry spec count as flaky, not failed, without weakening the shared test.
 run = "pnpm -C apps/web-nuxt exec playwright test --retries=2"
+
+[tasks.site]
+description = "Product site (apps/site, Astro) dev server"
+run = "pnpm -C apps/site install --frozen-lockfile && pnpm -C apps/site dev"
+
+[tasks.site-check]
+description = "Product site gate: astro check + manifest tests + build + scan of the built pages"
+run = "pnpm -C apps/site install --frozen-lockfile && pnpm -C apps/site gate"
+
+[tasks.site-deploy]
+description = "Gate, then publish apps/site to nostragoalus.marcdown.dev (needs CLOUDFLARE_API_TOKEN). CI does this on every push to master."
+depends = ["site-check"]
+run = "pnpm -C apps/site run deploy"

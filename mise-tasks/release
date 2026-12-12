@@ -51,7 +51,7 @@ tmp="$(mktemp)"
 jq --indent 2 --arg v "$version" '.version = $v' apps/web-nuxt/package.json > "$tmp"
 mv "$tmp" apps/web-nuxt/package.json
 
-echo "running the gate (typecheck + coverage + component tests + prod build)..."
+echo "running the gate (typecheck + coverage + component tests + prod build + product site)..."
 export CI=true
 pnpm -C apps/web-nuxt typecheck
 # Translated changelogs must mirror CHANGELOG.md, including the block just promoted.
@@ -61,6 +61,10 @@ pnpm -C apps/web-nuxt test:components
 # Build last: catches SSR/rollup link errors (e.g. unresolved imports) that
 # typecheck and the unit/component suites miss, so a release tag always builds.
 pnpm -C apps/web-nuxt build
+# The push below publishes the product site from this tree (site.yml), and the
+# site reads the locale files and screenshots the web app owns.
+pnpm -C apps/site install --frozen-lockfile
+pnpm -C apps/site gate
 
 git add CHANGELOG.md i18n/changelogs/*.md apps/web-nuxt/package.json
 git commit -m "chore(release): ${version}"
