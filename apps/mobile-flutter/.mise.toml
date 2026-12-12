@@ -251,10 +251,19 @@ echo "== copy ONLY that sidecar to the host; the APK belongs in the bucket now."
 # The product site (apps/site) is static and cannot ask the server which build is
 # out, so it carries its own copy of the record. Written last, like the sidecar:
 # the page must not name an object before it is in the bucket.
+# The page links the bucket's other domain, so that is the url checked here: a
+# publish to another bucket (NG_R2_REMOTE) or a detached domain must not hand the
+# site a build its own link cannot serve.
 site="{{ config_root }}/../site/src/release.json"
-cp "$out/nostragoalus.apk.json" "$site"
-echo "== site manifest -> $site"
-echo "== commit it and push master: site.yml then publishes nostragoalus.marcdown.dev."
+site_base="${NG_SITE_R2_BASE:-https://r2.nostragoalus.marcdown.dev}"
+if verify "${site_base%/}/apk/$name"; then
+  cp "$out/nostragoalus.apk.json" "$site"
+  echo "== site manifest -> $site"
+  echo "== commit it and push master: site.yml then publishes nostragoalus.marcdown.dev."
+else
+  echo "apk-publish: ${site_base%/}/apk/$name is not serving this build, so the product" >&2
+  echo "  site keeps its previous manifest ($site untouched)." >&2
+fi
 """
 
 # macOS + Xcode only, signed in to the Apple team the Runner project names.

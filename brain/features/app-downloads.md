@@ -32,7 +32,8 @@ build.
   published build.
 - Publishing is therefore an upload plus a few hundred bytes copied: no image
   rebuild, no redeploy, no restart.
-- The same task copies the sidecar to `apps/site/src/release.json`, which the
+- The same task then checks the build on `r2.nostragoalus.marcdown.dev` and copies
+  the sidecar to `apps/site/src/release.json`, which the
   [product site](product-site.md) is built from. Committing that file and pushing
   `master` is what updates the download on `nostragoalus.marcdown.dev`.
 

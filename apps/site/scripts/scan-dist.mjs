@@ -16,7 +16,7 @@ function walk(dir) {
 }
 
 function target(reference) {
-  const path = decodeURI(reference.split('#')[0].split('?')[0]);
+  const path = decodeURI(reference.split('?')[0]);
   return join(dist, path.endsWith('/') ? `${path}index.html` : path);
 }
 
@@ -31,29 +31,74 @@ for (const page of pages) {
   }
 }
 
-for (const file of walk(dist).filter((path) => path.endsWith('.html'))) {
+const htmlFiles = walk(dist).filter((path) => path.endsWith('.html'));
+const documents = new Map(htmlFiles.map((file) => [file, readFileSync(file, 'utf8')]));
+
+function references(html) {
+  const found = [];
+  for (const [, attribute, value] of html.matchAll(/\s(href|src|srcset)="([^"]*)"/g)) {
+    if (attribute === 'srcset') {
+      found.push(...value.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]));
+    } else {
+      found.push(value);
+    }
+  }
+  return found;
+}
+
+function broken(reference, file) {
+  if (/^(https:|mailto:)/.test(reference)) {
+    return null;
+  }
+  const [path, fragment] = reference.split('#');
+  if (path && !path.startsWith('/')) {
+    return 'is relative, the site links from the root';
+  }
+  const resolved = path ? target(path) : file;
+  if (path && !path.endsWith('/') && !/\.[a-z0-9]+$/i.test(path)) {
+    return 'has no trailing slash';
+  }
+  if (!existsSync(resolved) || statSync(resolved).isDirectory()) {
+    return 'does not exist in the build';
+  }
+  if (fragment && !new RegExp(`\\sid="${fragment}"`).test(documents.get(resolved) ?? '')) {
+    return `points at #${fragment}, which is not on that page`;
+  }
+  return null;
+}
+
+for (const [file, html] of documents) {
   const name = relative(dist, file);
-  const html = readFileSync(file, 'utf8');
   if (/<script/i.test(html)) {
     failures.push(`${name}: carries a script, which the Content-Security-Policy in _headers blocks`);
   }
   if (/<style|\sstyle=/i.test(html)) {
     failures.push(`${name}: carries an inline style, which the Content-Security-Policy in _headers blocks`);
   }
-  if (html.includes('\u2014')) {
+  if (/="data:|url\(data:/i.test(html)) {
+    failures.push(`${name}: embeds a data: resource, which the Content-Security-Policy in _headers blocks`);
+  }
+  if (html.includes('—')) {
     failures.push(`${name}: contains an em-dash`);
   }
-  const raw = html.replace(/<[^>]*>/g, ' ').match(/\{[\w']+\}|@[:.]\w|\s\|\s/);
+  const raw = html.match(/[{}|]|@[:.]\w/);
   if (raw) {
-    failures.push(`${name}: prints vue-i18n syntax as text ("${raw[0].trim()}"): the site does not interpret it`);
+    failures.push(`${name}: prints vue-i18n syntax as text ("${raw[0]}"): the site does not interpret it`);
   }
   if (html.includes(legacyHost)) {
     failures.push(`${name}: links ${legacyHost} instead of the marcdown.dev bucket domain`);
   }
-  for (const [, reference] of html.matchAll(/(?:href|src|srcset)="(\/[^"]*)"/g)) {
-    if (!existsSync(target(reference))) {
-      failures.push(`${name}: ${reference} does not exist in the build`);
+  for (const reference of references(html)) {
+    const problem = broken(reference, file);
+    if (problem) {
+      failures.push(`${name}: ${reference} ${problem}`);
     }
+  }
+}
+
+for (const file of walk(dist).filter((path) => path.endsWith('.css'))) {
+  if (/url\(\s*["']?data:/i.test(readFileSync(file, 'utf8'))) {
+    failures.push(`${relative(dist, file)}: embeds a data: resource, which the Content-Security-Policy in _headers blocks`);
   }
 }
 

@@ -8,7 +8,7 @@ interface Props {
 
 const { copy } = Astro.props;
 const { landing, androidApp } = copy;
-const size = release ? fill(androidApp.size, { n: Math.round(release.sizeBytes / 1e6) }) : '';
+const size = release ? fill(androidApp.size, { n: (release.sizeBytes / 1024 / 1024).toFixed(1) }) : '';
 const published = release?.builtAt.slice(0, 10);
 ---
 

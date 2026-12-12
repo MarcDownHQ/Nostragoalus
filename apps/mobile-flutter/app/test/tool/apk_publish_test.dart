@@ -30,9 +30,15 @@ void main() {
     final site = publish.indexOf(r'cp "$out/nostragoalus.apk.json" "$site"');
 
     expect(publish, contains('/../site/src/release.json'));
+    final probe = publish.indexOf(r'if verify "${site_base%/}/apk/$name"; then');
+
+    expect(sidecar, isNot(-1));
     expect(site, isNot(-1),
         reason: 'without the copy the site keeps offering the previous build');
     expect(site, greaterThan(sidecar));
+    expect(probe, isNot(-1),
+        reason: 'the page links the other bucket domain, which nothing else checks');
+    expect(site, greaterThan(probe));
   });
 
   test('the iOS release build stamps the same APP_VERSION', () {

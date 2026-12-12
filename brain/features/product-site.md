@@ -9,8 +9,10 @@ links to it and nothing redirects.
 ## Where it lives
 
 `apps/site/` is an [Astro](https://astro.build) project. It builds to plain HTML and
-CSS with no client script: the `Content-Security-Policy` in `public/_headers` says
-`script-src 'none'`, and the gate fails a page that carries one.
+CSS with no client script and no inline style: the `Content-Security-Policy` in
+`public/_headers` says `script-src 'none'; style-src 'self'`, and the gate fails a
+page that carries either. The two SVG files get a policy of their own there, because
+the brand mark styles itself inline.
 
 It is not a member of the root pnpm workspace. It has its own `pnpm-workspace.yaml`
 and `pnpm-lock.yaml`, so it is installed and run on its own
@@ -50,7 +52,9 @@ and say which language it is in.
 
 `src/release.json` is a copy of the sidecar that publishes a build (see
 [app-downloads.md](app-downloads.md)). `apk-publish` writes it right after the
-sidecar, so the page cannot name a file that is not in the bucket yet. The page takes
+sidecar, and only once the same build checks out on the domain the page links (same
+headers, same SHA-256), so the page cannot name a file its own link does not serve. A
+publish to another bucket leaves the site's manifest alone. The page takes
 the version, the size, the date and the SHA-256 from it.
 
 The link goes to `https://r2.nostragoalus.marcdown.dev/apk/nostragoalus-<version>.apk`,
@@ -84,9 +88,10 @@ push `master`.
 
 `pnpm -C apps/site gate` (or `mise run site-check`) runs `astro check`, the manifest
 tests (`node --test`), the build, then `scripts/scan-dist.mjs` over the built pages:
-every page exists, none carries a script, an inline style, an em-dash, raw vue-i18n
-syntax or the old bucket host, every internal link resolves, and each home page has
-the download link and the digest.
+every page exists, none carries a script, an inline style, a `data:` resource, an
+em-dash, a brace or a pipe (raw vue-i18n syntax) or the old bucket host, every
+internal link is rooted, ends in a slash and resolves down to its `#fragment`, and
+each home page has the download link and the digest.
 
 There is no Playwright spec for it under `apps/web-nuxt/tests/e2e`: that suite drives
 the app on the compose stack, and the site has no behaviour to drive (no script, no
