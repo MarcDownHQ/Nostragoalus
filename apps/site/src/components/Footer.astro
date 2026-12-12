@@ -1,0 +1,72 @@
+---
+import mark from '../../../web-nuxt/public/brand/mark.svg';
+import { app, localPath, source, studio, type Copy } from '../copy';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const note = copy.site.privacyNote;
+---
+
+<footer class="footer">
+  <div class="wrap row">
+    <div class="name">
+      <img src={mark.src} alt="" width="46" height="40" loading="lazy" />
+      <div>
+        <p class="mark">Nostragoalus</p>
+        <p>{copy.landing.footer}</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href={app}>goal.arzaroth.com</a></li>
+      <li><a href={`${localPath(copy.lang, '/')}#android`}>{copy.androidApp.footerLink}</a></li>
+      <li><a href={source}>{copy.footer.source}</a></li>
+      <li>
+        <a href="/privacy/" hreflang="en">{copy.site.privacy}</a>{note && <span> ({note})</span>}
+      </li>
+      <li><a href={studio}>MarcDown</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-block: 40px 56px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 28px 56px;
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .mark {
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+  }
+</style>

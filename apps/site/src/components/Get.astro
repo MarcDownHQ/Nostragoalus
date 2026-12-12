@@ -1,0 +1,162 @@
+---
+import { app, fill, source, type Copy } from '../copy';
+import { release } from '../release';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { landing, androidApp } = copy;
+const size = release ? fill(androidApp.size, { n: Math.round(release.sizeBytes / 1e6) }) : '';
+const published = release?.builtAt.slice(0, 10);
+---
+
+<section id="get" class="section" aria-labelledby="get-heading">
+  <div class="wrap">
+    <h2 id="get-heading">{landing.ctaTitle}</h2>
+    <div class="ways">
+      <section class="way" aria-labelledby="get-web">
+        <h3 id="get-web">goal.arzaroth.com</h3>
+        <p>{landing.ctaSub}</p>
+        <a class="button" href={app}>{copy.home.getStarted}</a>
+      </section>
+      <section class="way" id="android" aria-labelledby="get-android">
+        <h3 id="get-android">{androidApp.title}</h3>
+        <p>{androidApp.text}</p>
+        {
+          release ? (
+            <>
+              <a class="button" href={release.url} download>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15" />
+                </svg>
+                {androidApp.download}
+              </a>
+              <dl>
+                <div>
+                  <dt>{androidApp.versionLabel}</dt>
+                  <dd>{release.version}</dd>
+                </div>
+                <div>
+                  <dt>{androidApp.sizeLabel}</dt>
+                  <dd>{size}</dd>
+                </div>
+                <div>
+                  <dt>{androidApp.builtLabel}</dt>
+                  <dd>
+                    <time datetime={release.builtAt}>{published}</time>
+                  </dd>
+                </div>
+                <div class="digest">
+                  <dt>{androidApp.checksumLabel}</dt>
+                  <dd>
+                    <code>{release.sha256}</code>
+                  </dd>
+                </div>
+              </dl>
+              <p class="note">{androidApp.installNote}</p>
+            </>
+          ) : (
+            <>
+              <p class="note">{androidApp.unavailable}</p>
+              <a class="button ghost" href={source}>
+                {copy.footer.source}
+              </a>
+            </>
+          )
+        }
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ways {
+    margin-top: clamp(28px, 4vw, 44px);
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(20px, 3vw, 32px);
+    align-items: start;
+  }
+
+  .way {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+    padding: clamp(24px, 3.4vw, 36px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    scroll-margin-top: calc(var(--header) + 16px);
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  .way > p {
+    color: var(--muted);
+  }
+
+  .button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  dl {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .digest {
+    grid-column: 1 / -1;
+  }
+
+  dt {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: var(--caps);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  code {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .note {
+    font-size: 15px;
+  }
+
+  @media (max-width: 820px) {
+    .ways {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

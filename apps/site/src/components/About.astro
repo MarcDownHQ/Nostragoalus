@@ -1,0 +1,55 @@
+---
+import { source, type Copy } from '../copy';
+
+interface Props {
+  copy: Copy;
+}
+
+const { about, footer } = Astro.props.copy;
+const notes = [
+  { title: about.e2eeTitle, text: about.e2eeText },
+  { title: about.aiTitle, text: about.aiText },
+  { title: about.dataTitle, text: about.dataText },
+];
+---
+
+<section id="about" class="section about" aria-labelledby="about-heading">
+  <div class="wrap">
+    <h2 id="about-heading">{about.title}</h2>
+    <p class="lede">{about.intro}</p>
+    <div class="notes">
+      {
+        notes.map((note) => (
+          <div>
+            <h3>{note.title}</h3>
+            <p>{note.text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <a class="button ghost" href={source}>{footer.source}</a>
+  </div>
+</section>
+
+<style>
+  .about {
+    border-top: 1px solid var(--line);
+  }
+
+  .notes {
+    margin-block: clamp(28px, 4vw, 44px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: clamp(24px, 3vw, 40px);
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  .notes p {
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+</style>

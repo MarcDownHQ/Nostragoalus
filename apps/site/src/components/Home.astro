@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Features from './Features.astro';
+import Scoring from './Scoring.astro';
+import Showcase from './Showcase.astro';
+import Get from './Get.astro';
+import About from './About.astro';
+import { copy as read, type Lang } from '../copy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = read(lang);
+const title = `${copy.landing.title} - ${copy.landing.subtitle}`;
+---
+
+<Base lang={lang} title={title} description={copy.landing.sub} path="/">
+  <main id="main">
+    <Hero copy={copy} />
+    <Features copy={copy} />
+    <Scoring copy={copy} />
+    <Showcase copy={copy} />
+    <Get copy={copy} />
+    <About copy={copy} />
+  </main>
+</Base>

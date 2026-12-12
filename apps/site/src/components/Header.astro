@@ -1,0 +1,176 @@
+---
+import mark from '../../../web-nuxt/public/brand/mark.svg';
+import { langs, localPath, names, type Copy } from '../copy';
+
+interface Props {
+  copy: Copy;
+  path: string;
+  translated: boolean;
+}
+
+const { copy, path, translated } = Astro.props;
+const home = localPath(copy.lang, '/');
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href={home} aria-label="Nostragoalus">
+      <img src={mark.src} alt="" width="34" height="30" />
+      <span>Nostragoalus</span>
+    </a>
+    <nav aria-label="Nostragoalus">
+      <a href={`${home}#features`}>{copy.site.features}</a>
+      <a href={`${home}#scoring`}>{copy.site.scoring}</a>
+      <a href={`${home}#screens`}>{copy.site.screens}</a>
+      <a href={`${home}#android`}>{copy.androidApp.footerLink}</a>
+    </nav>
+    {
+      translated && (
+        <details class="languages">
+          <summary aria-label={copy.language}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" />
+            </svg>
+            <span lang={copy.lang}>{names[copy.lang]}</span>
+          </summary>
+          <ul>
+            {langs.map((language) => (
+              <li>
+                <a
+                  href={localPath(language, path)}
+                  hreflang={language}
+                  lang={language}
+                  aria-current={language === copy.lang ? 'true' : undefined}
+                >
+                  {names[language]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--header);
+    background: color-mix(in srgb, var(--night) 84%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(244, 212, 136, 0.18);
+    color: var(--star);
+  }
+
+  .bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--star);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(18px, 3vw, 36px);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  nav a {
+    color: var(--star-muted);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+  }
+
+  @media (max-width: 860px) {
+    nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand span {
+      display: none;
+    }
+  }
+
+  .languages {
+    position: relative;
+    font-size: 15px;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgba(207, 208, 255, 0.22);
+    border-radius: 999px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--star);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  ul {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 8px);
+    min-width: 180px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: var(--night-mid);
+    border: 1px solid rgba(207, 208, 255, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  li a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--star);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: rgba(207, 208, 255, 0.1);
+  }
+
+  li a[aria-current] {
+    color: var(--gold);
+  }
+</style>

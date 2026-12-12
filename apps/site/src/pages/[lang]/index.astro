@@ -1,0 +1,12 @@
+---
+import Home from '../../components/Home.astro';
+import { defaultLang, langs, type Lang } from '../../copy';
+
+export function getStaticPaths() {
+  return langs.filter((lang) => lang !== defaultLang).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Home lang={lang} />

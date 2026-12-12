@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, policyDate, source } from '../copy';
+import { policy } from '../privacy';
+---
+
+<Base lang="en" title={policy.title} description={policy.intro} path="/privacy/" translated={false}>
+  <main id="main" class="wrap policy">
+    <h1>{policy.heading}</h1>
+    <p class="updated">
+      {policy.updated} <time datetime={policyDate}>{policyDate}</time>
+    </p>
+    <p class="intro">{policy.intro}</p>
+    {
+      policy.sections.map((section) => (
+        <section>
+          <h2>{section.heading}</h2>
+          {section.body.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </section>
+      ))
+    }
+    <section>
+      <h2>{policy.contactHeading}</h2>
+      <p>
+        {policy.contact} <a href={`mailto:${contact}`}>{contact}</a>, <a href={`${source}/issues`}>{policy.issues}</a>.
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .policy {
+    max-width: 44em;
+    padding-block: clamp(40px, 6vw, 72px) clamp(64px, 9vw, 112px);
+  }
+
+  h1 {
+    font-size: clamp(38px, 5vw, 56px);
+  }
+
+  .updated {
+    margin-top: 12px;
+    color: var(--muted);
+  }
+
+  .intro {
+    margin-top: 28px;
+    font-size: 20px;
+  }
+
+  section {
+    margin-top: 44px;
+  }
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  section p + p {
+    margin-top: 14px;
+  }
+</style>

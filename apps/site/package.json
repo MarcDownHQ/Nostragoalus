@@ -1,0 +1,29 @@
+{
+  "name": "nostragoalus-site",
+  "private": true,
+  "type": "module",
+  "license": "(MIT OR WTFPL)",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "build": "astro build",
+    "scan": "node scripts/scan-dist.mjs",
+    "gate": "astro check && node --test \"scripts/*.test.mjs\" && astro build && node scripts/scan-dist.mjs",
+    "preview": "astro preview",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "~5.9.3",
+    "wrangler": "4.167.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}
