@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+## [5.4.0] - 2026-12-12
+
 ### Added
 
 - Nostragoalus now has a website at nostragoalus.marcdown.dev: what the game is, screenshots, the Android app download and a privacy page. It is available in English, French, Thai, Arabic and Klingon, with the privacy page in English only. The game itself stays at goal.arzaroth.com.
