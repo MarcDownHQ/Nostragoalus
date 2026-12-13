@@ -15,7 +15,7 @@ const note = copy.site.privacyNote;
     <div>© 2026 Nostragoalus · {copy.landing.footer}</div>
     <div>{copy.footer.builtWith}</div>
     <div class="links">
-      <a href={`${app}/about`}>{copy.about.title}</a>
+      <a id="about" href={`${app}/about`}>{copy.about.title}</a>
       <a href={`${localPath(copy.lang, '/')}#android`}>{copy.androidApp.footerLink}</a>
       <a href={source}>{copy.footer.source}</a>
       <a href={`${app}/license`}>MIT / WTFPL</a>
@@ -98,7 +98,9 @@ const note = copy.site.privacyNote;
     border: 1px solid var(--line);
     border-radius: 6px;
     box-shadow: 0 4px 12px var(--shadow);
-    z-index: 1;
+    max-height: calc(100dvh - var(--header) - 48px);
+    overflow-y: auto;
+    z-index: 30;
   }
   li a { display: block; padding: 8px 12px; font-size: 14px; border-radius: 4px; }
   li a:hover, button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }

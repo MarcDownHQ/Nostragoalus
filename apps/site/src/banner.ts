@@ -41,7 +41,7 @@ export function animateBanner() {
   const position = spring();
   const size = spring();
   let lastTime = 0;
-  let pinned = !!location.hash && location.hash !== '#main';
+  let pinned = !!document.querySelector('#pitch:target, .section:target, #android:target');
   let frame = 0;
   let dock = 0;
   let height = 0;
@@ -91,11 +91,11 @@ export function animateBanner() {
   }
 
   function layout() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    lastTime = 0;
     intro.classList.toggle('active', !reduced.matches);
     if (reduced.matches) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = 0;
       root.style.removeProperty('--bar');
       banner.removeAttribute('style');
       stars.style.removeProperty('z-index');
@@ -110,7 +110,7 @@ export function animateBanner() {
     slim = Math.min(100, Math.round(width * 0.16));
     root.style.setProperty('--bar', `${slim}px`);
     if (scrollY >= 720) pinned = true;
-    paint(performance.now());
+    if (!frame) paint(performance.now());
   }
 
   function skipIntro(behavior: ScrollBehavior) {
