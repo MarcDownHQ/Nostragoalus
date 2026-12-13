@@ -553,7 +553,7 @@ watch(searchOpen, () => nextTick(updateListHeight))
         <LeaguePill />
       </div>
     </div>
-    <NextMatchCta v-if="matches" :matches="matches" @show-live="revealMatch($event, true)" @show-next="revealMatch($event)" />
+    <NextMatchCta v-if="matches && !isLoading && picksReady" :matches="matches" @show-live="revealMatch($event, true)" @show-next="revealMatch($event)" />
     <div v-if="stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
       <div class="ng-card rounded-2xl border p-4 text-center" style="background: var(--p-content-background)">
         <div class="text-2xl font-extrabold tabular-nums" style="color: var(--p-primary-color)">{{ stats.totalPoints }}</div>

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { matchIsInPlay } from '#shared/types/match'
 import type { MatchListItem } from '../composables/useMatches'
 import { flagUrl } from '../utils/format'
 import { pickNextMatch } from '../utils/landing'
@@ -10,7 +9,7 @@ const { t } = useI18n()
 const slug = useSelectedCompetition()
 const now = useTimestamp({ interval: 30_000 })
 const next = computed(() => pickNextMatch(props.matches, now.value))
-const liveMatches = computed(() => props.matches.filter((match) => matchIsInPlay(match.status)))
+const liveMatches = computed(() => props.matches.filter((match) => match.status === 'LIVE' || match.status === 'PAUSED'))
 const liveCount = computed(() => liveMatches.value.length)
 const live = computed(() => liveCount.value === 1 ? liveMatches.value[0] : null)
 </script>

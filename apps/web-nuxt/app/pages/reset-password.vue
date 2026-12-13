@@ -5,6 +5,9 @@ definePageMeta({ layout: 'auth' })
 
 const { t } = useI18n()
 const route = useRoute()
+const next = safeNext(route.query.next)
+const suffix = next === '/matches' ? '' : `?next=${encodeURIComponent(next)}`
+const login = `/login${suffix}`
 const router = useRouter()
 
 // better-auth's mail link lands here with ?token= on success or ?error= when
@@ -32,7 +35,7 @@ async function submit() {
       return
     }
     done.value = true
-    setTimeout(() => router.push('/login'), 1500)
+    setTimeout(() => router.push(login), 1500)
   } finally {
     loading.value = false
   }
@@ -54,6 +57,6 @@ async function submit() {
         <Button :label="t('auth.resetSubmit')" :loading="loading" :disabled="!password || !confirm" @click="submit" />
       </template>
     </template>
-    <NuxtLink to="/login" class="text-sm text-center">{{ t('auth.signIn') }}</NuxtLink>
+    <NuxtLink :to="login" class="text-sm text-center">{{ t('auth.signIn') }}</NuxtLink>
   </div>
 </template>

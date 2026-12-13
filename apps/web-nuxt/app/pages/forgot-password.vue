@@ -5,6 +5,9 @@ definePageMeta({ layout: 'auth' })
 
 const { t } = useI18n()
 const route = useRoute()
+const next = safeNext(route.query.next)
+const suffix = next === '/matches' ? '' : `?next=${encodeURIComponent(next)}`
+const login = `/login${suffix}`
 
 const email = ref(String(route.query.email ?? ''))
 const sent = ref(false)
@@ -16,7 +19,7 @@ async function submit() {
   error.value = ''
   loading.value = true
   try {
-    const { error: err } = await authClient.requestPasswordReset({ email: email.value, redirectTo: '/reset-password' })
+    const { error: err } = await authClient.requestPasswordReset({ email: email.value, redirectTo: `/reset-password${suffix}` })
     if (err) {
       error.value = err.message ?? 'Failed'
       return
@@ -39,6 +42,6 @@ async function submit() {
       <InputText v-model="email" type="email" :placeholder="t('auth.email')" @keyup.enter="submit" />
       <Button :label="t('auth.resetSend')" :loading="loading" :disabled="!email" @click="submit" />
     </template>
-    <NuxtLink to="/login" class="text-sm text-center">{{ t('auth.signIn') }}</NuxtLink>
+    <NuxtLink :to="login" class="text-sm text-center">{{ t('auth.signIn') }}</NuxtLink>
   </div>
 </template>

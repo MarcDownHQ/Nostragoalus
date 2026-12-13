@@ -151,7 +151,7 @@ async function signInPasskey() {
         <InputText v-model="email" type="email" :placeholder="t('auth.email')" />
         <div v-if="step === 'password'" ref="passwordWrap" class="flex flex-col gap-1">
           <Password v-model="password" :placeholder="t('auth.password')" :feedback="false" toggle-mask :input-style="{ width: '100%' }" />
-          <NuxtLink :to="{ path: '/forgot-password', query: email ? { email } : {} }" class="text-xs self-end" style="color: var(--p-text-muted-color)">
+          <NuxtLink :to="{ path: '/forgot-password', query: { email: email || undefined, next: route.query.next ? nextPath : undefined } }" class="text-xs self-end" style="color: var(--p-text-muted-color)">
             {{ t('auth.forgot') }}
           </NuxtLink>
         </div>
