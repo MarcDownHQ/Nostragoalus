@@ -28,7 +28,7 @@ export function animateBanner() {
     const w = width * (1 - 0.12 * center);
     const h = Math.min(w * 832 / 2752, height * 0.4) * (1 - shrink) + slim * shrink;
     const band = h / Math.max(w / 2752, h / 832);
-    const scale = 0.78 + 0.22 * clamp(band / 832);
+    const scale = Math.min(band / 240, 0.78 + 0.22 * clamp(band / 832));
     banner.style.width = `${w}px`;
     banner.style.height = `${h}px`;
     banner.style.top = `${dock + center * ((height - h) / 2 - dock)}px`;
@@ -71,7 +71,7 @@ export function animateBanner() {
     if (!frame && !reduced.matches) frame = requestAnimationFrame(paint);
   });
   document.addEventListener('focusin', (event) => {
-    if (event.target instanceof Element && event.target.closest('main') && event.target.id !== 'pitch' && !intro.contains(event.target) && !reduced.matches && scrollY < 720) {
+    if (event.target instanceof Element && event.target.matches(':focus-visible') && event.target.closest('main') && event.target.id !== 'pitch' && !intro.contains(event.target) && !reduced.matches && scrollY < 720) {
       window.scrollTo({ top: 720, behavior: 'instant' });
     }
   });

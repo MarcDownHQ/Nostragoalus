@@ -30,6 +30,8 @@ export function starfield(c: HTMLCanvasElement, isDark: () => boolean, density =
   function resize() {
     w = window.innerWidth
     h = window.innerHeight
+    c.style.width = `${w}px`
+    c.style.height = `${h}px`
     c.width = w * dpr
     c.height = h * dpr
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -93,7 +95,6 @@ export function starfield(c: HTMLCanvasElement, isDark: () => boolean, density =
     draw(ts, true)
     raf = requestAnimationFrame(frame)
   }
-
 
   function start() {
     cancelAnimationFrame(raf)

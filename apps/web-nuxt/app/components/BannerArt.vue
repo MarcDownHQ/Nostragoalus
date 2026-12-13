@@ -4,6 +4,7 @@ const { skin } = useSkin()
 
 <template>
   <svg
+    direction="ltr"
     viewBox="0 0 2752 832"
     preserveAspectRatio="xMidYMid meet"
     class="block w-full rounded-2xl overflow-hidden"

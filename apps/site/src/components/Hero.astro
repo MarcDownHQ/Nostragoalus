@@ -18,7 +18,7 @@ const { landing } = copy;
   <h1>{landing.heroA} <span>{landing.heroB}</span></h1>
   <p>{landing.sub}</p>
   <div class="actions">
-    <a class="button" href={app}>{copy.site.open} <i class="pi pi-arrow-right"></i></a>
+    <a class="button" href={app}>{copy.site.open} <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
     {release && <a class="button ghost" href={release.url} download><i class="pi pi-android"></i>{copy.site.apk}</a>}
   </div>
 </section>
@@ -48,6 +48,7 @@ const { landing } = copy;
   h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.1; max-width: 768px; font-weight: 800; }
   h1 span { display: block; background: linear-gradient(90deg, #6366f1, #10b981); color: transparent; background-clip: text; }
   p { max-width: 576px; font-size: 18px; color: var(--muted); }
+  :global([dir='rtl']) .pi-arrow-right { transform: scaleX(-1); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   @media (prefers-reduced-motion: no-preference) {
     #intro.active { height: calc(720px + var(--bar)); }
