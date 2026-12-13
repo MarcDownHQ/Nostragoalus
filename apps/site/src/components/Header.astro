@@ -22,7 +22,7 @@ const home = localPath(copy.lang, '/');
       <a href={`${home}#screens`}>{copy.site.screens}</a>
       <a href={`${home}#android`}>{copy.androidApp.footerLink}</a>
     </nav>
-    <a class="open" href={app}>{copy.site.open} <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+    <a class="button" href={`${app}/login`}>{copy.signIn}</a>
   </div>
 </header>
 
@@ -82,26 +82,21 @@ const home = localPath(copy.lang, '/');
     }
   }
 
-  @media (max-width: 590px) {
+  @media (max-width: 360px) {
     .brand span {
       display: none;
     }
   }
 
-  .brand img { height: 48px; }
+  .brand img { height: 48px; width: auto; }
   .brand span {
     background: linear-gradient(90deg, #6366f1, #10b981);
     background-clip: text;
     color: transparent;
   }
-  .open {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  .button {
+    padding: 6px 10px;
     font-size: 14px;
     font-weight: 500;
-    color: var(--ink);
-    text-decoration: none;
   }
-  .open:hover { color: var(--accent-text); }
 </style>
