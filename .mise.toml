@@ -104,6 +104,11 @@ run = "pnpm -C apps/site install --frozen-lockfile && pnpm -C apps/site dev"
 description = "Product site gate: astro check + manifest tests + build + scan of the built pages"
 run = "pnpm -C apps/site install --frozen-lockfile && pnpm -C apps/site gate"
 
+[tasks.site-e2e]
+description = "Check the built product pages in Chromium"
+depends = ["site-check"]
+run = "pnpm -C apps/site exec playwright test tests/"
+
 [tasks.site-deploy]
 description = "Gate, then publish apps/site to nostragoalus.marcdown.dev (needs CLOUDFLARE_API_TOKEN). CI does this on every push to master."
 depends = ["site-check"]

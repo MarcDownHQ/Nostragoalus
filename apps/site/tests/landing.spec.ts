@@ -24,12 +24,36 @@ test('the banner docks, returns at the top and stays out of the way of the downl
   await expect(banner).toHaveCSS('height', '100px');
   await expect(page.locator('#pitch h1')).toBeInViewport();
   await expect(page.locator('#pitch a').first()).toHaveAttribute('href', 'https://goal.arzaroth.com');
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+  });
   await page.locator('header a[href="/#android"]').click();
   await expect(page.locator('#android')).toBeInViewport();
   await expect(page.locator('#subtitle')).toHaveAttribute('opacity', '0');
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(page.locator('#cue')).toBeVisible();
   await expect(page.locator('#subtitle')).toHaveAttribute('opacity', '1');
+});
+
+test('the first click on an exposed action works while the banner is shrinking', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(origin);
+  await page.evaluate(() => window.scrollTo({ top: 510, behavior: 'instant' }));
+  const action = page.locator('#pitch a').first();
+  await expect(action).toBeInViewport();
+  await action.evaluate(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    link.setAttribute('data-clicked', 'true');
+  }));
+  await action.click();
+  await expect(action).toHaveAttribute('data-clicked', 'true');
+  await page.setViewportSize({ width: 3840, height: 1080 });
+  await page.evaluate(() => window.scrollTo({ top: 800, behavior: 'instant' }));
+  await expect(page.locator('#banner')).toHaveCSS('height', '100px');
+  const box = (await page.locator('#banner').boundingBox())!;
+  const title = (await page.locator('#wordmark text').first().boundingBox())!;
+  expect(title.y).toBeGreaterThan(box.y);
+  expect(title.y + title.height).toBeLessThan(box.y + box.height);
 });
 
 test('a saved theme switches the screenshots and reduced motion leaves the banner in flow', async ({ page }) => {
@@ -51,11 +75,23 @@ test('a saved theme switches the screenshots and reduced motion leaves the banne
   await expect(page.locator('.autoplay')).toHaveAccessibleName('Play slideshow');
 });
 
+test.describe('high density screens', () => {
+  test.use({ deviceScaleFactor: 2 });
+  test('the stars cover one viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin);
+    await expect(page.locator('#stars')).toHaveCSS('width', '390px');
+    await expect(page.locator('#stars')).toHaveCSS('height', '844px');
+  });
+});
+
 test('mobile pages fit in both directions and the carousel and FAQ work', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   for (const prefix of ['', '/fr', '/ar', '/th', '/tlh']) {
     await page.goto(origin + prefix + '/#screens');
     await expect(page.locator('.next')).toBeVisible();
+    const wordmark = page.locator('#wordmark text').first();
+    expect(await wordmark.evaluate(node => getComputedStyle(node).direction)).toBe('ltr');
     await page.locator('.next').click();
     await expect(page.locator('.dot').nth(1)).toHaveAttribute('aria-current', 'true');
     await page.locator('details[name=faq] summary').last().click();

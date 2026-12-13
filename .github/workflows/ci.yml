@@ -55,6 +55,9 @@ jobs:
       - name: types, manifest tests, build and output scan
         run: pnpm -C apps/site gate
 
+      - run: pnpm -C apps/site exec playwright install --only-shell chromium
+      - run: pnpm -C apps/site exec playwright test tests/
+
 # Deliberately not here:
 #
 #   e2e / e2e-bun   Playwright against the compose stack (Postgres, maildev,
