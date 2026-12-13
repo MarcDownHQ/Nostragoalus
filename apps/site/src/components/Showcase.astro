@@ -61,10 +61,12 @@ const shots = await Promise.all(
       }
     </div>
     <div class="controls" hidden>
+      <div class="indicators">
+        {shots.map(({ key }) => <button class="dot" aria-label={landing.shot[key].t}></button>)}
+        <button class="autoplay" data-play={site.play} data-pause={site.pause} aria-label={site.play}><i class="pi pi-play"></i></button>
+      </div>
       <button class="prev" aria-label={wrapped.prev}><i class="pi pi-chevron-left"></i></button>
-      {shots.map(({ key }) => <button class="dot" aria-label={landing.shot[key].t}></button>)}
       <button class="next" aria-label={wrapped.next}><i class="pi pi-chevron-right"></i></button>
-      <button class="autoplay" data-play={site.play} data-pause={site.pause} aria-label={site.play}><i class="pi pi-play"></i></button>
     </div>
   </div>
 </section>
@@ -122,21 +124,40 @@ const shots = await Promise.all(
 </script>
 
 <style>
-  .wrap { max-width: 944px; text-align: center; }
-  .lede { margin-inline: auto; }
-  .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 32px; }
+  .wrap { max-width: 1024px; text-align: center; }
+  .wrap:has(.controls:not([hidden])) {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+  }
+  h2, .lede { grid-column: 1 / -1; }
+  .wrap:has(.controls:not([hidden])) .shots { grid-area: 3 / 2; }
+  .lede { width: 100%; }
+  .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
   .shots:has(+ .controls:not([hidden])) { scrollbar-width: none; }
-  figure { flex: 0 0 100%; margin: 0; padding: 8px; scroll-snap-align: start; }
+  figure { flex: 0 0 100%; margin: 0; padding: 0 8px 8px; min-width: 0; scroll-snap-align: start; }
   .bar, picture { background: var(--paper); border: 1px solid var(--line); }
-  .bar { font-size: 13px; font-weight: 600; padding: 8px 12px; text-align: start; border-radius: 12px 12px 0 0; }
+  .bar { font-size: 12px; line-height: 16px; font-weight: 600; padding: 8px 12px; text-align: start; border-radius: 12px 12px 0 0; }
   .bar span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fbbf24; box-shadow: -16px 0 #f87171, 16px 0 #34d399; margin-inline: 16px 30px; }
   picture { display: block; border-top: 0; border-radius: 0 0 12px 12px; overflow: hidden; box-shadow: 0 16px 26px -16px var(--shadow); }
   img { display: block; width: 100%; height: auto; aspect-ratio: 1380 / 1050; object-fit: contain; }
-  figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); }
-  .controls:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 12px; }
-  button { cursor: pointer; border: 0; background: none; color: var(--ink); width: 38px; min-height: 40px; }
-  .dot { width: 24px; padding: 4px; }
-  .dot::before { content: ''; display: block; height: 5px; background: var(--line); border-radius: 4px; }
+  figcaption { max-width: 672px; margin-inline: auto; font-size: 14px; line-height: 20px; color: var(--muted); }
+  figcaption p { margin-block: 12px 14px; }
+  .controls:not([hidden]) { display: contents; }
+  .prev { grid-area: 3 / 1; }
+  .next { grid-area: 3 / 3; justify-self: end; }
+  .indicators { grid-area: 4 / 1 / 5 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  button { cursor: pointer; border: 0; background: none; color: var(--muted); width: 40px; height: 40px; border-radius: 50%; }
+  button:hover { color: var(--ink); }
+  .dot { width: 32px; padding: 0; }
+  .dot::before { content: ''; display: block; height: 8px; background: var(--line); border-radius: 4px; }
   .dot[aria-current='true']::before { background: var(--accent); }
   :global([dir='rtl']) :is(.next, .prev) { transform: scaleX(-1); }
+  @media (min-width: 640px) { figure { padding-inline: 40px; } }
+  @media (max-width: 520px) {
+    .wrap:has(.controls:not([hidden])) .shots { grid-column: 1 / -1; }
+    .prev, .next { grid-row: 4; }
+    .indicators { grid-column: 2; gap: 4px; }
+    .autoplay { padding: 0; flex-shrink: 0; width: 26px; }
+  }
 </style>

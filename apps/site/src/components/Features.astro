@@ -15,8 +15,10 @@ const { landing } = Astro.props.copy;
 
 <section id="features" class="section" aria-labelledby="features-heading">
   <div class="wrap">
-    <h2 id="features-heading">{landing.featuresTitle}</h2>
-    <p class="lede">{landing.featuresSub}</p>
+    <div class="heading">
+      <h2 id="features-heading">{landing.featuresTitle}</h2>
+      <p class="lede">{landing.featuresSub}</p>
+    </div>
     <ul>
       {
         featureKeys.map((key) => (
@@ -32,26 +34,40 @@ const { landing } = Astro.props.copy;
 </section>
 
 <style>
-  h2, .lede { text-align: center; margin-inline: auto; }
+  .heading { display: flex; flex-direction: column; gap: 12px; text-align: center; }
+  .lede { max-width: 576px; margin-inline: auto; }
   ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
   @media (min-width: 640px) { ul { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { ul { grid-template-columns: repeat(3, 1fr); } }
-  li { padding: 24px; }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    transition: background-color 0.15s ease;
+    box-shadow: 0 1px 2px light-dark(#1e1b4b0f, transparent), 0 4px 12px light-dark(#1e1b4b0d, transparent);
+  }
+  li:hover { background: color-mix(in srgb, var(--ink) 4%, var(--paper)); }
   i {
     width: 44px;
     height: 44px;
     border-radius: 12px;
     display: grid;
     place-items: center;
-    font-size: 18px;
+    font-size: 16px;
     color: #6366f1;
     background: color-mix(in srgb, currentColor 16%, transparent);
   }
-  .pi-star-fill, .pi-shield, .pi-users { color: #f59e0b; }
-  .pi-trophy, .pi-flag, .pi-chart-bar { color: #10b981; }
-  .pi-bolt, .pi-user { color: #f43f5e; }
-  .pi-android, .pi-map { color: #06b6d4; }
+  .pi-star-fill, .pi-shield { color: #f59e0b; }
+  .pi-trophy { color: #10b981; }
+  .pi-user { color: #f43f5e; }
+  .pi-bolt { color: #ef4444; }
+  .pi-android { color: #14b8a6; }
   .pi-sitemap { color: #8b5cf6; }
-  h3 { margin-block: 12px; font-size: 17px; }
-  li p { font-size: 14px; color: var(--muted); }
+  .pi-map { color: #06b6d4; }
+  .pi-chart-bar { color: #ec4899; }
+  .pi-users { color: #3b82f6; }
+  .pi-flag { color: #22c55e; }
+  h3 { margin-block: 1em; font-size: 1.17em; line-height: normal; }
+  li p { margin-block: 1em; font-size: 14px; line-height: 1.625; color: var(--muted); }
 </style>

@@ -6,13 +6,14 @@ interface Props {
 }
 
 const { landing } = Astro.props.copy;
-const pills = [landing.bonus, landing.jokerPill, landing.championPill, landing.bestScorerPill];
 ---
 
 <section id="scoring" class="section band" aria-labelledby="scoring-heading">
   <div class="wrap card">
-    <h2 id="scoring-heading">{landing.scoringTitle}</h2>
-    <p class="lede">{landing.scoringSub}</p>
+    <div class="heading">
+      <h2 id="scoring-heading">{landing.scoringTitle}</h2>
+      <p class="lede">{landing.scoringSub}</p>
+    </div>
     <ol>
       {
         tiers.map((tier) => (
@@ -24,19 +25,50 @@ const pills = [landing.bonus, landing.jokerPill, landing.championPill, landing.b
       }
     </ol>
     <ul class="pills">
-      {pills.map((pill) => <li class="card">{pill}</li>)}
+      <li class="card">✨ {landing.bonus}</li>
+      <li class="card">★ {landing.jokerPill}</li>
+      <li class="card">🏆 {landing.championPill}</li>
+      <li class="card">
+        <svg viewBox="0 0 24 24" width="1em" height="1em" class="golden-boot" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="golden-boot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde68a" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#c2740a" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#golden-boot)"
+            d="M21 8h-.7l-.05-.03c-2.11-.13-3.87-.8-4.72-1.74L14 7c-.05.1-.11.19-.16.28c.71.61 1.16 1.37 1.16 2.22c0 .33-.09.64-.21.95l-1.87-1.87c-.22.25-.45.49-.7.71l2.03 2.03c-.21.25-.45.47-.75.68l-2.07-2.09c-.29.2-.58.37-.88.54l2.03 2.05c-.33.13-.69.24-1.08.32l-1.91-1.91c-.34.14-.68.27-1.03.38l1.7 1.71H10c-1.5 0-2.8-.46-3.72-1.18c-.82.13-1.6.18-2.28.18c-2 0-2 3-2 3c0 1.11.89 2 2 2v1c0 .55.45 1 1 1s1-.45 1-1v-1h1v1c0 .55.45 1 1 1s1-.45 1-1v-1h1v1c0 .55.45 1 1 1s1-.45 1-1v-1h3v1c0 .55.45 1 1 1s1-.45 1-1v-1h1v1c0 .55.45 1 1 1s1-.45 1-1v-1h1s1 0 1-4.5C22 9 21 8 21 8"
+          />
+        </svg> {landing.bestScorerPill}
+      </li>
     </ul>
   </div>
 </section>
 
 <style>
-  .wrap { text-align: center; padding: clamp(20px, 4vw, 48px); background: color-mix(in srgb, var(--accent) 7%, var(--paper)); }
-  .lede { margin-inline: auto; }
-  ol, ul { list-style: none; padding: 0; margin: 32px 0 0; font-size: 14px; }
-  ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  @media (min-width: 640px) { ol { grid-template-columns: repeat(4, 1fr); } }
-  ol li { display: grid; justify-items: center; padding: 20px; }
-  .points { font-size: 36px; font-weight: 800; color: var(--accent); }
+  .wrap {
+    --score: light-dark(#b45309, #fbbf24);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    border-radius: 24px;
+    text-align: center;
+    padding: 32px;
+    background: color-mix(in srgb, var(--score) 7%, var(--paper));
+  }
+  .heading { display: flex; flex-direction: column; gap: 8px; }
+  ol, ul { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 20px; }
+  ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (min-width: 640px) {
+    .wrap { padding: 48px; }
+    ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  ol li { padding: 20px; overflow-wrap: anywhere; }
+  .points { display: block; font-size: 36px; line-height: 40px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--score); }
+  .label { display: block; font-weight: 500; margin-top: 4px; }
   ul { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-  ul li { background: var(--paper); border-radius: 100px; border: 1px solid var(--line); padding: 6px 12px; }
+  ul li { border-radius: 999px; padding: 6px 12px; }
+  .golden-boot { vertical-align: -0.18em; overflow: visible; }
 </style>

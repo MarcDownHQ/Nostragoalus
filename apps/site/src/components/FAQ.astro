@@ -26,8 +26,33 @@ const questions = [faq.q1, faq.q2, faq.q3, faq.q4, faq.q5, faq.q6, faq.q7, faq.q
   section { max-width: 768px; }
   h2, .lede { text-align: center; margin-inline: auto; }
   .lede { margin-bottom: 32px; }
-  details { background: var(--paper); border-bottom: 1px solid var(--line); padding-inline: 20px; }
-  summary { padding-block: 18px; cursor: pointer; font-weight: 600; }
-  details p { padding-bottom: 16px; color: var(--muted); font-size: 14px; }
-  pre { font-size: 12px; overflow-x: auto; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+  details { background: var(--paper); border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    padding: 18px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    margin-inline: 4px;
+    flex-shrink: 0;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  summary:hover, details[open] summary { color: var(--ink); }
+  details:first-of-type { border-radius: 6px 6px 0 0; }
+  details > :not(summary) { margin-inline: 18px; }
+  details p { padding-bottom: 18px; line-height: 20px; color: var(--muted); font-size: 14px; }
+  pre { margin-block: 0 12px; background: var(--paper); line-height: 1.625; font-size: 12px; overflow-x: auto; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
 </style>

@@ -1,8 +1,8 @@
 :root {
-  --page: light-dark(#e7e8f6, #09090b);
+  --page: light-dark(#e7e8f6, #18181b);
   --paper: light-dark(#fff, #18181b);
-  --ink: light-dark(#3a3f5b, #f4f4f5);
-  --muted: light-dark(#4c5275, #b4b4be);
+  --ink: light-dark(#3a3f5b, #fff);
+  --muted: light-dark(#686e94, #a1a1aa);
   --line: light-dark(#d8dcef, #3f3f46);
   --accent: light-dark(#4f46e5, #818cf8);
   --on-accent: light-dark(#fff, #09090b);
@@ -13,9 +13,9 @@
   --display: var(--body);
 
   --wrap: 1232px;
-  --gutter: clamp(20px, 5vw, 48px);
-  --section: clamp(40px, 5vw, 56px);
-  --header: 64px;
+  --gutter: 16px;
+  --section: 80px;
+  --header: 65px;
   --leading: 1.6;
   --caps: 0.16em;
   --case: uppercase;
@@ -30,7 +30,6 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--paper);
-  box-shadow: 0 4px 12px var(--shadow);
 }
 
 html:lang(th),
@@ -48,6 +47,8 @@ html:lang(tlh) {
 }
 
 html {
+  overflow-x: clip;
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header) + var(--bar, 0px) + 16px);
@@ -71,16 +72,17 @@ body {
   font-family: var(--body);
   font-size: 16px;
   line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.15;
   margin: 0;
-  text-wrap: balance;
 }
 
 html:lang(th) :is(h1, h2, h3),
@@ -90,6 +92,8 @@ html:lang(ar) :is(h1, h2, h3) {
 
 h2 {
   font-size: 30px;
+  line-height: 36px;
+  margin-block: 0.83em;
 }
 
 p {
@@ -122,13 +126,25 @@ img {
   margin-inline: auto;
 }
 
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 24px; --section: 112px; }
+}
+
+.landing { display: flex; flex-direction: column; line-height: normal; }
+.landing .section > h2, #screens h2 { font-weight: 800; margin-bottom: 8px; }
+.landing .section > .lede, #screens .lede { margin-bottom: 32px; }
+.button .pi { font-size: 16px; }
+[dir="rtl"] .pi-arrow-right { transform: scaleX(-1); }
+
 .section {
-  padding-block: var(--section);
+  margin-top: var(--section);
 }
 
 .lede {
-  margin-top: 14px;
-  max-width: 38em;
+  margin-block: 1em;
   color: var(--muted);
 }
 
@@ -144,21 +160,21 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 12px 26px;
+  gap: 8px;
+  font-size: 18px;
+  line-height: normal;
+  padding: 10px 14px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--accent);
   color: var(--on-accent);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: filter 0.15s ease;
 }
 
 .button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px var(--shadow);
+  filter: brightness(0.94);
 }
 
 .button.ghost {
@@ -172,9 +188,6 @@ img {
     transition: none;
   }
 
-  .button:hover {
-    transform: none;
-  }
 }
 
 .skip {
