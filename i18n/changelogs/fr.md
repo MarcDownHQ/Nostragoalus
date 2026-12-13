@@ -5,6 +5,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) ; les ve
 
 ## [Unreleased]
 
+### Corrigé
+
+- Le site reprend la mise en page de l’accueil d’origine. La bannière se déploie en douceur quand vous remontez la page. Les commandes de langue et de thème sont de retour en pied de page.
+
 ## [5.5.0] - 2026-12-13
 
 ### Modifié

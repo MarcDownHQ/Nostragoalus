@@ -18,8 +18,8 @@ Feature backlog with design notes lives in [ROADMAP.md](ROADMAP.md).
       so it wants a human translation, not a machine one.
 - [x] Link the localized product site and privacy page from the app footer (5.5.0).
 - [ ] **`about.e2eeText` in French has no accents** ("cles verifiee" in
-      `shared/i18n-json/fr.json`). It was only a line on `/about`, now it is body copy
-      on the site's `/fr/`. Fixing it means re-running the mobile `i18n-sync`.
+      `shared/i18n-json/fr.json`). Fixing the text on `/about` also requires a mobile
+      `i18n-sync`.
 - [ ] **`androidApp.text` says "built from this repository"**, which has no referent
       on the product site (nor much of one on `/about`).
 - [ ] **No data export**: the privacy page tells people to write in for a copy of
@@ -1116,9 +1116,8 @@ Built on worktree-roadmap-v2 (hybrid moderation: suggestions post public but
       screen-aware phase length (shorten SCRUB/PHASE2 on small viewports) or a
       mobile-simplified banner (static slim band, no scrub). Not worth the extra
       complexity until someone reports it.
-- [ ] The intro re-expands only at the very top (scrollY <= 1). If that edge
-      ever feels abrupt, widen it into a short easing band instead of a hard
-      threshold.
+- [x] Ease the banner back into place at the top with the original springs.
+      Preserve motion through viewport changes (5.5.1).
 
 ### Deferred from the feature-treatment review
 

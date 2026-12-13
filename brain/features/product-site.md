@@ -3,7 +3,9 @@
 `nostragoalus.marcdown.dev` hosts the original animated welcome page, scoring guide,
 screenshots, FAQ, direct Android download and privacy page. Open Nostragoalus links
 to `goal.arzaroth.com`, where `/` sends guests to sign-in and players to Matches.
-The game keeps `/about`, the changelog and `/about#android`. Its footer links back
+The final call to action links to `/matches`. The hero downloads the APK directly.
+The footer link to `#android` reveals the release details and checksum even when
+scripts are disabled. The game keeps `/about`, the changelog and `/about#android`. Its footer links back
 to the product site in the current locale and to the English privacy page.
 
 ## Where it lives
@@ -11,8 +13,11 @@ to the product site in the current locale and to the English privacy page.
 `apps/site/` is a static [Astro](https://astro.build) project. Its HTML works without
 scripts. Same-origin scripts enhance the banner, stars, theme and carousel. The
 content security policy in `public/_headers` blocks inline scripts and styles.
-The theme follows the device by default. A visitor can save a light or dark
-override locally. The product site uses the standard artwork and never reads
+The banner uses two springs for position and height. It stays docked until the
+reader returns to the first 16 pixels of the page. Reduced motion keeps the
+banner in the document flow. The footer has the language picker and theme toggle.
+The theme follows the device by default. Switching back to the device theme
+clears the local override. The product site uses the standard artwork and never reads
 accounts, skin choices, scores or competition data from the game.
 
 It is not a member of the root pnpm workspace. It has its own `pnpm-workspace.yaml`
@@ -24,7 +29,7 @@ and `pnpm-lock.yaml`, so it is installed and run on its own
 
 | Input | Used for |
 |---|---|
-| `shared/i18n-json/{en,fr,th,ar,tlh}.json` | `landing`, `about`, `androidApp`, `faq`, `wrapped`, `footer` and `prefs` |
+| `shared/i18n-json/{en,fr,th,ar,tlh}.json` | `landing`, `home`, `nav`, `about`, `androidApp`, `faq`, `wrapped`, `footer` and `prefs` |
 | `apps/web-nuxt/public/showcase/` and `showcase/dark/` | Eight screenshots resized to WebP in both themes |
 | `apps/web-nuxt/public/brand/` | The mark and the wide banner with groups animated by `src/banner.ts` |
 | `apps/web-nuxt/app/components/starfield.ts` | The same star field as the app sign-in page |

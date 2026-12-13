@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+### Fixed
+
+- The product site now matches the original welcome page more closely. The banner glides back into place as you scroll up, and the language and theme controls are back in the footer.
+
 ## [5.5.0] - 2026-12-13
 
 ### Changed

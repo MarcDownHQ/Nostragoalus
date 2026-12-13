@@ -5,6 +5,10 @@ naDev Nostragoalus choHmey potlh Hoch qonlu'.
 
 ## [Unreleased]
 
+### tI'pu'
+
+- DaH vanmeH nav wa'DIch rur Daq nav. bIpepDI' QIt tInchoH joqwI'. nav bIS'ubDaq Hol, nguvmoHmeH mIw je DawIvqa'laH.
+
 ## [5.5.0] - 2026-12-13
 
 ### choHpu'
