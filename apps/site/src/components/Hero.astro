@@ -15,6 +15,7 @@ const { landing } = copy;
   <a id="cue" href="#pitch" aria-label={landing.scrollCue}><i class="pi pi-chevron-down"></i></a>
 </div>
 <section id="pitch" tabindex="-1" class="wrap">
+  <div class="badge">{landing.badge}</div>
   <h1>{landing.heroA} <span>{landing.heroB}</span></h1>
   <p>{landing.sub}</p>
   <div class="actions">
@@ -43,15 +44,20 @@ const { landing } = copy;
     text-align: center;
     align-items: center;
     gap: 24px;
-    margin-block: 48px var(--section);
+    margin-block: 48px 0;
   }
-  h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.1; max-width: 768px; font-weight: 800; }
-  h1 span { display: block; background: linear-gradient(90deg, #6366f1, #10b981); color: transparent; background-clip: text; }
-  p { max-width: 576px; font-size: 18px; color: var(--muted); }
-  :global([dir='rtl']) .pi-arrow-right { transform: scaleX(-1); }
+  .badge { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); }
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+  h1 { font-size: 36px; line-height: 40px; margin-block: 0.67em; max-width: 768px; font-weight: 800; }
+  @media (min-width: 640px) {
+    #pitch { margin-top: 64px; }
+    h1 { font-size: 60px; line-height: 60px; }
+  }
+  h1 span { background: linear-gradient(90deg, #6366f1, #10b981); color: transparent; background-clip: text; }
+  p { max-width: 576px; font-size: 18px; line-height: 28px; margin-block: 1em; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   @media (prefers-reduced-motion: no-preference) {
-    #intro.active { height: calc(720px + var(--bar)); }
+    #intro.active { height: calc(min(30.2vw, 40vh) + 420px); }
     .active #shade { display: block; background: #0b0a18; z-index: 20; }
     .active #banner { position: fixed; left: 50%; transform: translateX(-50%); z-index: 22; pointer-events: none; }
     .active #cue:not([hidden]) {
@@ -61,16 +67,20 @@ const { landing } = copy;
       left: 50%;
       transform: translateX(-50%);
       z-index: 23;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       place-items: center;
       color: white;
-      background: #171436cc;
-      border: 1px solid #ffffff50;
+      background: #171436a6;
+      backdrop-filter: blur(4px);
+      border: 1px solid #ffffff2e;
       border-radius: 50%;
       text-decoration: none;
     }
-    #cue i { animation: bob 1.6s ease-in-out infinite alternate; }
+    #cue:hover { background: #171436d9; }
+    #cue i { font-size: 18px; animation: bob 1.6s ease-in-out infinite; }
+    .badge::before { animation: pulse 2s ease-in-out infinite; }
   }
-  @keyframes bob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+  @keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+  @keyframes pulse { 50% { opacity: 0.5; } }
 </style>
