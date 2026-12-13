@@ -1144,3 +1144,12 @@ a self-hosted runner on a public repo runs whatever a fork's pull request contai
 `site.yml` and the site job of `ci.yml` use `ubuntu-latest`, like the rest of this
 repo's CI, which also spares the site the wasm fallback the old runner's CPU needs for
 Astro's compiler.
+
+## Keep the public introduction separate from game state
+
+The original landing page lives on the static product site. It shares the game’s
+artwork, star field and translations at build time. Visitors can change the
+light or dark theme on that origin. Keeping account skins, match actions and
+competition selection inside the game avoids cross-origin session access and
+keeps the introduction available when the game server is down. The app opens on the player’s
+matches or sign-in. About keeps its stable changelog and Android anchors.

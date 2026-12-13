@@ -17,6 +17,11 @@ feed - see [brain/features/rugby.md](brain/features/rugby.md).
 
 Play: <https://goal.arzaroth.com> - Site: <https://nostragoalus.marcdown.dev> - Source: <https://github.com/MarcDownHQ/Nostragoalus>
 
+The [product site](https://nostragoalus.marcdown.dev) has the animated introduction,
+screenshots, scoring guide, FAQ and direct Android download. Opening the game takes
+you to sign-in or the matches in your last active competition. The [About page](https://goal.arzaroth.com/about)
+keeps the changelog and [Android download details](https://goal.arzaroth.com/about#android).
+
 ## Runtimes
 
 Built and tested on **Node.js 22** and **Bun**:
@@ -231,7 +236,8 @@ pnpm build && node .output/server/index.mjs   # or: bun .output/server/index.mjs
 See the in-app **About** page for the full annotated list with licenses. Highlights:
 
 - **Nuxt 4** + Vue 3 + TypeScript (Nitro `node-server`), **PrimeVue v4**, **UnoCSS**, **VueUse**,
-  **motion-v**, **Nuxt I18n**
+  **Nuxt I18n**
+- **Astro** and **PrimeIcons** for the public site on Cloudflare Workers
 - **TanStack Vue Query** (client) + Nuxt `useFetch` (SSR)
 - **better-auth** (sessions, 2FA, passkeys, SSO, admin)
 - **libsodium** for the end-to-end-encrypted league chat (client-side group-key crypto; the server stores only ciphertext)

@@ -5,6 +5,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) ; les ve
 
 ## [Unreleased]
 
+### Modifié
+
+- La page d’accueil animée d’origine se trouve désormais sur nostragoalus.marcdown.dev. Vous pouvez y ouvrir le jeu ou télécharger l’application Android.
+- Le jeu s’ouvre sur la page de connexion ou sur votre dernière compétition active. La page Matchs affiche le score en direct et le prochain coup d’envoi, avec des raccourcis pour suivre le match ou faire un pronostic. Le journal des modifications reste dans À propos.
+
 ## [5.4.0] - 2026-12-12
 
 ### Ajouté

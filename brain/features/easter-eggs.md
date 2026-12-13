@@ -27,6 +27,8 @@ preferences. The name is a My Little Pony pun on "Mon Petit Prono".
   shimmer (session-only). The header logo becomes crystal-ball SVG variants
   (`LogoMark.vue` picks the skin first, before the competition's sport, so a
   skin also wins over the [rugby](rugby.md) mark); the banner art becomes pony-head photos in `apps/web-nuxt/public/skins/<id>.png`.
+- `BannerArt.vue` shows the selected skin on About, on sign-in when the cookie
+  is present and in the unlocked Preferences picker as a live preview.
 - The `ng-skin` cookie is allowlist-validated via `resolveSkin` / `isSkinId`
   before any SSR DOM use, and a better-auth `update.before` hook coerces a
   non-allowlisted `skin` to null. So there is no injection surface.

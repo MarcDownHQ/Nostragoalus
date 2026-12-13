@@ -1,18 +1,19 @@
 # Product site
 
-`nostragoalus.marcdown.dev` is the static page that presents the game: the pitch,
-the features, the scoring tiers, screenshots, the Android download, a short about
-block and a privacy page. It is one of the MarcDown product sites and is hosted the
-way they are, on Cloudflare. The game itself stays at `goal.arzaroth.com`: the site
-links to it and nothing redirects.
+`nostragoalus.marcdown.dev` hosts the original animated welcome page, scoring guide,
+screenshots, FAQ, direct Android download and privacy page. Open Nostragoalus links
+to `goal.arzaroth.com`, where `/` sends guests to sign-in and players to Matches.
+The game keeps `/about`, the changelog and `/about#android`. Its footer links back
+to the product site in the current locale and to the English privacy page.
 
 ## Where it lives
 
-`apps/site/` is an [Astro](https://astro.build) project. It builds to plain HTML and
-CSS with no client script and no inline style: the `Content-Security-Policy` in
-`public/_headers` says `script-src 'none'; style-src 'self'`, and the gate fails a
-page that carries either. The two SVG files get a policy of their own there, because
-the brand mark styles itself inline.
+`apps/site/` is a static [Astro](https://astro.build) project. Its HTML works without
+scripts. Same-origin scripts enhance the banner, stars, theme and carousel. The
+content security policy in `public/_headers` blocks inline scripts and styles.
+The theme follows the device by default. A visitor can save a light or dark
+override locally. The product site uses the standard artwork and never reads
+accounts, skin choices, scores or competition data from the game.
 
 It is not a member of the root pnpm workspace. It has its own `pnpm-workspace.yaml`
 and `pnpm-lock.yaml`, so it is installed and run on its own
@@ -23,9 +24,10 @@ and `pnpm-lock.yaml`, so it is installed and run on its own
 
 | Input | Used for |
 |---|---|
-| `shared/i18n-json/{en,fr,th,ar,tlh}.json` | Every sentence of the home page: `landing.*`, `about.*`, `androidApp.*`, `home.getStarted`, `footer.source`, `prefs.language` |
-| `apps/web-nuxt/public/showcase/` and `showcase/dark/` | The eight screenshots, resized to WebP at build time. The dark set is served under `prefers-color-scheme: dark` |
-| `apps/web-nuxt/public/brand/mark.svg` | The emblem in the header, the hero and the footer |
+| `shared/i18n-json/{en,fr,th,ar,tlh}.json` | `landing`, `about`, `androidApp`, `faq`, `wrapped`, `footer` and `prefs` |
+| `apps/web-nuxt/public/showcase/` and `showcase/dark/` | Eight screenshots resized to WebP in both themes |
+| `apps/web-nuxt/public/brand/` | The mark and the wide banner with groups animated by `src/banner.ts` |
+| `apps/web-nuxt/app/components/starfield.ts` | The same star field as the app sign-in page |
 | `apps/site/src/release.json` | The Android build on offer (below) |
 
 A change to any of these changes the site, and the next push to `master` publishes
@@ -40,10 +42,8 @@ left) and `/tlh/`. The few strings the app has no key for (the navigation labels
 the skip link, the privacy link) live in `src/copy.ts`, not in `shared/i18n-json`,
 which stays the app's.
 
-The site prints the locale strings as they are. It fills `{n}` in `androidApp.size`
-and interprets nothing else of vue-i18n, so a string it reads must stay free of
-other placeholders, `|` plural forms and `@:` links. The scan of the built pages
-fails on any that slips through.
+`fill` in `src/copy.ts` substitutes named placeholders. The output scan rejects
+unexpanded placeholders, plural forms and vue-i18n links.
 
 The privacy page is English only (`src/privacy.ts`). The translated pages link to it
 and say which language it is in.
@@ -87,15 +87,15 @@ push `master`.
 ## Gate
 
 `pnpm -C apps/site gate` (or `mise run site-check`) runs `astro check`, the manifest
-tests (`node --test`), the build, then `scripts/scan-dist.mjs` over the built pages:
-every page exists, none carries a script, an inline style, a `data:` resource, an
-em-dash, a brace or a pipe (raw vue-i18n syntax) or the old bucket host, every
-internal link is rooted, ends in a slash and resolves down to its `#fragment`, and
-each home page has the download link and the digest.
+tests (`node --test`), the build, then `scripts/scan-dist.mjs` over the built pages.
+It checks links and fragments, download URLs and digests, raw locale syntax and
+the CSP restrictions. Scripts must be external files under `/_astro/` or `/theme.js`.
 
-There is no Playwright spec for it under `apps/web-nuxt/tests/e2e`: that suite drives
-the app on the compose stack, and the site has no behaviour to drive (no script, no
-form, no state). The scan is its end-to-end check.
+`mise run site-e2e` runs the gate and the Chromium tests in `apps/site/tests`.
+Install the browser once with `pnpm -C apps/site exec playwright install --only-shell chromium`
+after the site install. Playwright serves the built files from disk with the deployed
+CSP. It checks all five home pages, banner navigation, mobile and wide layouts,
+theme changes, the carousel, reduced motion and access without JavaScript.
 
 ## The privacy page is a description of the app
 

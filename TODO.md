@@ -16,9 +16,7 @@ Feature backlog with design notes lives in [ROADMAP.md](ROADMAP.md).
 - [ ] **Privacy page in the other four locales**: `apps/site/src/privacy.ts` is
       English only, and the translated home pages say so. It is legal-adjacent prose,
       so it wants a human translation, not a machine one.
-- [ ] **The app does not link the product site**: neither `/about` nor the footer
-      mention `nostragoalus.marcdown.dev`, and the app itself has no privacy page; a
-      footer link to the site's `/privacy/` would give it one.
+- [x] Link the localized product site and privacy page from the app footer (5.5.0).
 - [ ] **`about.e2eeText` in French has no accents** ("cles verifiee" in
       `shared/i18n-json/fr.json`). It was only a line on `/about`, now it is body copy
       on the site's `/fr/`. Fixing it means re-running the mobile `i18n-sync`.
@@ -1097,10 +1095,7 @@ Built on worktree-roadmap-v2 (hybrid moderation: suggestions post public but
 - [ ] Roadmap item content is single-language while the chrome around it is
       i18n'd in four locales; decide whether that's accepted (EN-only roadmap)
       or items grow per-locale fields.
-- [ ] NextMatchCta duplicates the matches query under its own ['next-match']
-      cache key (the landing page has no competition route param) and polls
-      every 60s during live matches; the WS patcher only feeds
-      ['matches', slug]. Unify the keys or subscribe the CTA to the socket.
+- [x] Feed NextMatchCta from the live Matches query (5.5.0).
 - [ ] STATUS_BUCKETS (matches/index.vue) is a third MatchStatus grouping that can
       drift from statusSeverity/matchStatusLabel (format.ts), and isLive is
       hand-redefined in NextMatchCta/map/matches[id] (a 4th, exclusion-based copy
@@ -1121,30 +1116,14 @@ Built on worktree-roadmap-v2 (hybrid moderation: suggestions post public but
       screen-aware phase length (shorten SCRUB/PHASE2 on small viewports) or a
       mobile-simplified banner (static slim band, no scrub). Not worth the extra
       complexity until someone reports it.
-- [ ] The intro re-expands only at the very top (scrollY <= 16). If that edge
+- [ ] The intro re-expands only at the very top (scrollY <= 1). If that edge
       ever feels abrupt, widen it into a short easing band instead of a hard
       threshold.
 
 ### Deferred from the feature-treatment review
 
-- [ ] Short-page latch edge: `scrollPastIntro` sets `latched=true` then
-      `window.scrollTo(target)`, but the slim-bar transforms `t1`/`t2` are
-      `useTransform(scrollY, ...)` and only recompute on a scroll change. When the
-      target equals the current position (page too short to scroll, hero already
-      near top), no scroll fires, so the banner never visually docks despite
-      `latched`, and `cueScrolling` never clears (re-expand stays disabled for the
-      session). Drive the dock off `latched` directly rather than relying on a
-      scroll tick. Extends the short-viewport item above.
-- [ ] Extract the inline scroll/latch math from `app/pages/index.vue` (the
-      thresholds, latch/unlatch decision, `cueScrolling` guard, reduced-motion
-      branch) into `app/utils/landing.ts` so it sits under the 98% gate and is
-      testable without a DOM. Today only `pickNextMatch` is extracted; the
-      load-bearing latch logic ships untested (a page, outside the gate).
-- [ ] `index.vue` registers `scrollY.on('change')` / `t1.on` / `t2.on` in
-      `onMounted` but only removes the resize listener in `onBeforeUnmount`.
-      motion-v disposes scope-tied subscriptions so it's not a confirmed leak, but
-      capture and call the `.on` unsubscribers for symmetry (the repo has a history
-      of leaked-observer flakes).
+- [x] Move the banner out of Nuxt and test docking, re-expansion and reduced
+      motion on the product site. Removed motion-v and its subscriptions (5.5.0).
 - [ ] Decide the `players` count population: `getPlatformStats` counts all `user`
       rows, including unverified and banned accounts, so the public "N players"
       teaser can exceed the visible player base. Filtering `emailVerified` would

@@ -21,6 +21,7 @@ scripts, pinned to that dir via `config_root`); `apps/mobile-flutter/.mise.toml`
 | `mise run e2e` | Browser e2e (Playwright): predict/finalize/leaderboard + mail + SSO against the isolated `ng-e2e-<worktree>` stack (`e2e-up` / `e2e-down` bring up and drop its own DB/maildev/keycloak); see `apps/web-nuxt/tests/e2e/README.md` |
 | `mise run site` | Dev server of the product site (`apps/site`, Astro); see [features/product-site.md](features/product-site.md) |
 | `mise run site-check` | The product site gate: `astro check` + manifest tests + build + scan of the built pages |
+| `mise run site-e2e` | Build and test the site in Chromium. Install it once with `pnpm -C apps/site exec playwright install --only-shell chromium` after `site-check` |
 | `mise run site-deploy` | `site-check`, then `wrangler deploy` to `nostragoalus.marcdown.dev` (needs `CLOUDFLARE_API_TOKEN`); CI does it on every push to `master` |
 | `mise run e2e-bun` | Same Playwright suite, but the app runs under the **Bun** runtime (`prod-bun` target, `compose.e2e-bun.yaml`, stack via `e2e-up-bun`) - so CI can cover Bun; Node e2e is unchanged |
 
@@ -125,8 +126,8 @@ errors the others miss. Beware zsh pipelines masking exit codes. See
 The product site has a gate of its own, `pnpm -C apps/site gate` (`mise run
 site-check`), with its own install (`pnpm -C apps/site install --frozen-lockfile`:
 it is not in the root workspace). Run it after touching `apps/site`,
-`shared/i18n-json`, the showcase screenshots or the brand mark, which the site is
-built from. `ci.yml` runs both gates on every commit, as two jobs.
+`shared/i18n-json`, the showcase screenshots, brand artwork or shared star field.
+`ci.yml` runs both gates and the product site browser tests on each commit.
 
 ## Hosting
 

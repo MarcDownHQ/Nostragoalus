@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+### Changed
+
+- The original animated welcome page now lives at nostragoalus.marcdown.dev. Open the game or download the Android app there.
+- The game opens at sign-in or your last active competition. Matches now shows the live score and the next kickoff, with shortcuts to follow play or make your pick. About still has the changelog.
+
 ## [5.4.0] - 2026-12-12
 
 ### Added

@@ -47,6 +47,15 @@ The active competition is a **URL path prefix**. See
   profile splits picks at "now" (played above, admin-only upcoming below) and
   centers that boundary anchor on load, so it opens on the latest action rather
   than the top of a long history.
+- `/` checks the session and opens `/login` or the remembered competition's
+  Matches page. Protected links carry a local `next` through login, signup,
+  email verification, password recovery and two-factor authentication.
+  `safeNext` validates it and defaults to `/matches`.
+- `NextMatchCta` reads the same live-updated fixtures as Matches. One live match
+  links to its detail. Several open the live filter. Live badges count `LIVE`
+  and `PAUSED`. The next kickoff action reveals the fixture even if a filter or
+  collapsed round hid it. The sign-in page keeps the public upcoming fixture
+  and player totals in `LandingTeaser`.
 - Un-prefixed global pages - `/`, login, signup, two-factor, verify, verify-email,
   forgot/reset-password, account, preferences, about, license, roadmap, admin,
   leagues (discover, `[id]`, `join/[token]`), the public share-card landings
