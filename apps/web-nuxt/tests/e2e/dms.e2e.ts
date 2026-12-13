@@ -139,13 +139,8 @@ test('DM notifications collapse into one bell entry that opens the dock instead 
   await page.reload()
   await page.waitForLoadState('networkidle')
   await dismissOnboarding(page)
-  // If the prompt re-showed (slow dismissal write), its hand-off auto-starts the
-  // welcome tour, which force-navigates to /matches; the no-navigation assertion
-  // below needs the bell flow to start from the home page.
-  if (new URL(page.url()).pathname !== '/') {
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
-  }
+  await page.goto('/account')
+  await page.waitForLoadState('networkidle')
 
   // Open the bell (retry through hydration) and assert the two threads collapsed to
   // a single grouped line rather than two separate rows.
@@ -157,9 +152,9 @@ test('DM notifications collapse into one bell entry that opens the dock instead 
   }).toPass({ timeout: 30_000 })
 
   // Clicking the grouped entry opens the messaging dock's Direct inbox in place; the
-  // URL stays on the home page path (no navigation, no full reload). Playwright
+  // URL stays on the account page path (no navigation, no full reload). Playwright
   // retries the click through the brief markAllRead refetch re-render.
   await grouped.click({ timeout: 15_000 })
   await expect(page.getByRole('button', { name: 'New message' })).toBeVisible({ timeout: 15_000 })
-  expect(new URL(page.url()).pathname).toBe('/')
+  expect(new URL(page.url()).pathname).toBe('/account')
 })
