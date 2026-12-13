@@ -47,8 +47,8 @@ const url = (language: Lang) => new URL(localPath(language, path), Astro.site);
   </head>
   <body>
     <a class="skip" href={translated ? "#pitch" : "#main"}>{copy.site.skip}</a>
-    <Header copy={copy} path={path} translated={translated} />
+    <Header copy={copy} />
     <slot />
-    <Footer copy={copy} />
+    <Footer copy={copy} translated={translated} />
   </body>
 </html>

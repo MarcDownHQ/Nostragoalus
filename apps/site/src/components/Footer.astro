@@ -1,72 +1,116 @@
 ---
-import mark from '../../../web-nuxt/public/brand/mark.svg';
-import { app, localPath, source, studio, type Copy } from '../copy';
+import { app, langs, localPath, names, source, studio, type Copy } from '../copy';
 
 interface Props {
   copy: Copy;
+  translated: boolean;
 }
 
-const { copy } = Astro.props;
+const { copy, translated } = Astro.props;
 const note = copy.site.privacyNote;
 ---
 
-<footer class="footer">
-  <div class="wrap row">
-    <div class="name">
-      <img src={mark.src} alt="" width="46" height="40" loading="lazy" />
-      <div>
-        <p class="mark">Nostragoalus</p>
-        <p>{copy.landing.footer}</p>
+<footer>
+  <div class="wrap credits">
+    <div>© 2026 Nostragoalus · {copy.landing.footer}</div>
+    <div>{copy.footer.builtWith}</div>
+    <div class="links">
+      <a href={`${app}/about`}>{copy.about.title}</a>
+      <a href={`${localPath(copy.lang, '/')}#android`}>{copy.androidApp.footerLink}</a>
+      <a href={source}>{copy.footer.source}</a>
+      <a href={`${app}/license`}>MIT / WTFPL</a>
+    </div>
+  </div>
+  <div class="tools">
+    <div class="wrap row">
+      <div class="links">
+        <a href={studio}>MarcDown</a>
+        <a href="/privacy/" hreflang="en">{copy.site.privacy}{note && <span> ({note})</span>}</a>
+      </div>
+      <div class="preferences">
+        {translated && (
+          <details class="languages">
+            <summary aria-label={`${copy.language}: ${names[copy.lang]}`}>
+              <i class="pi pi-globe" aria-hidden="true"></i>
+              {names[copy.lang]}
+              <i class="pi pi-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <ul>
+              {langs.map(language => (
+                <li>
+                  <a href={localPath(language, '/')} hreflang={language} lang={language}
+                    aria-current={language === copy.lang ? 'page' : undefined}>
+                    {names[language]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <button id="theme" hidden aria-label={copy.prefs.theme} data-light={copy.prefs.theme_light} data-dark={copy.prefs.theme_dark}>
+          <i class="pi" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
-    <ul>
-      <li><a href={app}>goal.arzaroth.com</a></li>
-      <li><a href={`${localPath(copy.lang, '/')}#android`}>{copy.androidApp.footerLink}</a></li>
-      <li><a href={source}>{copy.footer.source}</a></li>
-      <li>
-        <a href="/privacy/" hreflang="en">{copy.site.privacy}</a>{note && <span> ({note})</span>}
-      </li>
-      <li><a href={studio}>MarcDown</a></li>
-    </ul>
   </div>
 </footer>
 
 <style>
-  .footer {
-    border-top: 1px solid var(--line);
-    padding-block: 40px 56px;
-    font-size: 16px;
-    color: var(--muted);
-  }
-
-  .row {
+  footer { color: var(--muted); font-size: 12px; line-height: 16px; }
+  .credits {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 28px 56px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 20px;
+    margin-block: var(--section) 72px;
   }
-
-  .name {
+  .links, .row, .preferences { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+  .links { font-size: 12px; line-height: 16px; justify-content: center; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .tools { background: var(--paper); border-top: 1px solid var(--line); }
+  .row { justify-content: space-between; padding-block: 4px; }
+  .preferences { gap: 8px; margin-inline-start: auto; }
+  .languages { position: relative; }
+  summary {
     display: flex;
     align-items: center;
-    gap: 16px;
-  }
-
-  .mark {
-    font-family: var(--display);
-    font-size: 20px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-
-  ul {
     list-style: none;
+    gap: 4px;
+    padding: 4px;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .pi-chevron-down { margin-inline-start: 4px; }
+  summary:hover, details[open] summary { color: var(--ink); }
+  ul {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: calc(100% + 6px);
+    min-width: 152px;
+    padding: 4px;
     margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 28px;
+    list-style: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px var(--shadow);
+    z-index: 1;
+  }
+  li a { display: block; padding: 8px 12px; font-size: 14px; border-radius: 4px; }
+  li a:hover, button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  li a[aria-current] { color: var(--accent-text); }
+  button {
+    border: 0;
+    background: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: inherit;
+    font-size: 14px;
   }
 </style>

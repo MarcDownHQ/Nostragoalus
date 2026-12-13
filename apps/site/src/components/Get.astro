@@ -1,4 +1,5 @@
 ---
+import mark from '../../../web-nuxt/public/brand/mark.svg';
 import { app, fill, source, type Copy } from '../copy';
 import { release } from '../release';
 
@@ -12,107 +13,91 @@ const size = release ? fill(androidApp.size, { n: (release.sizeBytes / 1024 / 10
 const published = release?.builtAt.slice(0, 10);
 ---
 
-<section id="get" class="section" aria-labelledby="get-heading">
-  <div class="wrap">
-    <h2 id="get-heading">{landing.ctaTitle}</h2>
-    <div class="ways">
-      <section class="way play" aria-labelledby="get-web">
-        <h3 id="get-web">goal.arzaroth.com</h3>
-        <p>{landing.ctaSub}</p>
-        <a class="button" href={app}>{copy.site.open}</a>
-      </section>
-      <section class="way" id="android" aria-labelledby="get-android">
-        <h3 id="get-android">{androidApp.title}</h3>
-        <p>{androidApp.text}</p>
-        {
-          release ? (
-            <>
-              <a class="button" href={release.url} download>
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15" />
-                </svg>
-                {copy.site.apk}
-              </a>
-              <dl>
-                <div>
-                  <dt>{androidApp.versionLabel}</dt>
-                  <dd>{release.version}</dd>
-                </div>
-                <div>
-                  <dt>{androidApp.sizeLabel}</dt>
-                  <dd>{size}</dd>
-                </div>
-                <div>
-                  <dt>{androidApp.builtLabel}</dt>
-                  <dd>
-                    <time datetime={release.builtAt}>{published}</time>
-                  </dd>
-                </div>
-                <div class="digest">
-                  <dt>{androidApp.checksumLabel}</dt>
-                  <dd>
-                    <code>{release.sha256}</code>
-                  </dd>
-                </div>
-              </dl>
-              <p class="note">{androidApp.installNote}</p>
-            </>
-          ) : (
-            <>
-              <p class="note">{androidApp.unavailable}</p>
-              <a class="button ghost" href={source}>
-                {copy.footer.source}
-              </a>
-            </>
-          )
-        }
-      </section>
-    </div>
-  </div>
+<section id="get" class="wrap section" aria-labelledby="get-heading">
+  <img src={mark.src} width="80" alt="" />
+  <h2 id="get-heading">{landing.ctaTitle}</h2>
+  <p>{landing.ctaSub}</p>
+  <a class="button" href={`${app}/matches`}>{copy.goToMatches} <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+</section>
+
+<section class="wrap card" id="android" aria-labelledby="get-android">
+  <h2 id="get-android">{androidApp.title}</h2>
+  <p>{androidApp.text}</p>
+  {
+    release ? (
+      <>
+        <a class="button" href={release.url} download>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15" />
+          </svg>
+          {copy.site.apk}
+        </a>
+        <dl>
+          <div>
+            <dt>{androidApp.versionLabel}</dt>
+            <dd>{release.version}</dd>
+          </div>
+          <div>
+            <dt>{androidApp.sizeLabel}</dt>
+            <dd>{size}</dd>
+          </div>
+          <div>
+            <dt>{androidApp.builtLabel}</dt>
+            <dd>
+              <time datetime={release.builtAt}>{published}</time>
+            </dd>
+          </div>
+          <div class="digest">
+            <dt>{androidApp.checksumLabel}</dt>
+            <dd>
+              <code>{release.sha256}</code>
+            </dd>
+          </div>
+        </dl>
+        <p class="note">{androidApp.installNote}</p>
+      </>
+    ) : (
+      <>
+        <p class="note">{androidApp.unavailable}</p>
+        <a class="button ghost" href={source}>
+          {copy.footer.source}
+        </a>
+      </>
+    )
+  }
 </section>
 
 <style>
-  h2 { text-align: center; }
-
-  .ways {
-    margin-top: clamp(28px, 4vw, 44px);
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(20px, 3vw, 32px);
-    align-items: start;
+  #get {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    padding: 40px;
+    border-radius: 24px;
+    color: white;
+    background: linear-gradient(135deg, #4f46e5, #10b981);
   }
-
-  .way {
-    display: grid;
+  #get h2 { margin-block: 0.83em; font-weight: 800; }
+  #get p { max-width: 448px; color: #ffffffe6; margin-block: 1em; }
+  #get .button { background: white; color: #09090b; }
+  @media (min-width: 640px) {
+    #get { padding: 64px; }
+    #get h2 { font-size: 36px; line-height: 40px; }
+  }
+  #android {
+    display: none;
+    max-width: 768px;
+    margin-top: 40px;
     justify-items: start;
     gap: 18px;
-    padding: clamp(24px, 3.4vw, 36px);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    min-width: 0;
+    padding: clamp(20px, 3.4vw, 36px);
+    line-height: 1.5;
   }
-
-  h3 {
-    overflow-wrap: anywhere;
-    font-size: 26px;
-  }
-
-  .way > p {
-    color: var(--muted);
-  }
-
-  .play {
-    background: linear-gradient(135deg, #4f46e5, #047857);
-    color: white;
-    text-align: center;
-    justify-items: center;
-    align-content: center;
-    align-self: stretch;
-  }
-
-  .play p { color: white; }
-  .play .button { background: white; color: #3730a3; }
+  #android:target { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #android h2 { margin: 0; font-size: 26px; }
+  #android p { color: var(--muted); }
 
   .button svg {
     width: 20px;
@@ -161,12 +146,6 @@ const published = release?.builtAt.slice(0, 10);
 
   .note {
     font-size: 15px;
-  }
-
-  @media (max-width: 820px) {
-    .ways {
-      grid-template-columns: 1fr;
-    }
   }
 
   @media (max-width: 480px) {

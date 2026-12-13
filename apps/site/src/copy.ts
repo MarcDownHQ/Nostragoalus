@@ -91,7 +91,7 @@ const shared = { en, fr, th, ar, tlh };
 
 export function copy(lang: Lang) {
   const { landing, about, androidApp, faq, wrapped, footer, prefs } = shared[lang];
-  return { lang, landing, about, androidApp, faq, wrapped, footer, prefs, language: prefs.language, site: site[lang] };
+  return { lang, goToMatches: shared[lang].home.goToMatches, landing, about, androidApp, faq, wrapped, footer, prefs, language: prefs.language, site: site[lang] };
 }
 
 export type Copy = ReturnType<typeof copy>;

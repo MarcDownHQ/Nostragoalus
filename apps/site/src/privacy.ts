@@ -7,7 +7,7 @@ export const policy = {
     {
       heading: 'This site',
       body: [
-        'nostragoalus.marcdown.dev is a set of static pages. It has no accounts and sets no cookies. Scripts from this site control the banner, stars, screenshots and theme. If you choose a light or dark theme, the site remembers that choice in your browser until you select the system setting or clear site data.',
+        'nostragoalus.marcdown.dev is a set of static pages. It has no accounts and sets no cookies. Scripts from this site control the banner, stars, screenshots and theme. The theme follows your device. If you switch to the opposite theme, the site remembers your choice in your browser until you switch back or clear site data.',
         'Cloudflare serves the pages and the Android download. Like any host, it handles your IP address and browser details to answer each request.',
       ],
     },
