@@ -15,6 +15,7 @@ describe('safeNext', () => {
     expect(safeNext('matches')).toBe('/matches')
     expect(safeNext('')).toBe('/matches')
     expect(safeNext(undefined)).toBe('/matches')
+    expect(safeNext('/\t/elsewhere.example')).toBe('/matches')
     expect(safeNext(42)).toBe('/matches')
   })
 

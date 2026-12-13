@@ -52,7 +52,6 @@
     "leaflet": "^1.9.4",
     "libsodium-wrappers-sumo": "^0.8.4",
     "marked": "^18.0.11",
-    "motion-v": "^2.4.0",
     "nodemailer": "^9.1.1",
     "nuxt": "^4.5.2",
     "pg": "^8.23.0",

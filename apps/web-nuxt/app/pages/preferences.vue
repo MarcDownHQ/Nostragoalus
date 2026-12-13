@@ -154,6 +154,7 @@ const skinModel = computed({
           <div v-if="unlocked" class="flex flex-col gap-1" data-testid="skin-picker">
             <label class="text-sm font-medium">{{ t('skins.title') }}</label>
             <p class="text-xs" style="color: var(--p-text-muted-color)">{{ t('skins.hint') }}</p>
+            <BannerArt class="my-2" />
             <div class="flex flex-wrap gap-2 mt-1">
               <button
                 v-for="opt in skinOptions"

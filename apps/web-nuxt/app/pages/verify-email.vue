@@ -7,6 +7,7 @@ definePageMeta({ layout: 'auth' })
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
+const login = computed(() => ({ path: '/login', query: route.query.next ? { next: safeNext(route.query.next) } : {} }))
 
 // 'checking' until the client resolves the session: a fresh verification
 // auto-signs the user in (session present) so we send them into the app; an
@@ -38,11 +39,11 @@ onMounted(async () => {
     <p v-if="state === 'checking'" style="color: var(--p-text-muted-color)">{{ t('auth.verifyChecking') }}</p>
     <template v-else-if="state === 'verified'">
       <Message severity="success">{{ t('auth.verifyDone') }}</Message>
-      <NuxtLink to="/login" class="text-sm">{{ t('auth.goToSignIn') }}</NuxtLink>
+      <NuxtLink :to="login" class="text-sm">{{ t('auth.goToSignIn') }}</NuxtLink>
     </template>
     <template v-else>
       <Message severity="warn">{{ t('auth.verifyError') }}</Message>
-      <NuxtLink to="/login" class="text-sm">{{ t('auth.goToSignIn') }}</NuxtLink>
+      <NuxtLink :to="login" class="text-sm">{{ t('auth.goToSignIn') }}</NuxtLink>
     </template>
   </div>
 </template>

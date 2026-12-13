@@ -17,8 +17,6 @@ const oddsEnabled = useOddsPreference()
 const slug = useSelectedCompetition()
 const { data: matches, isLoading } = useMatches()
 
-// Status filter buckets: all on by default, untick to hide. ?status=live
-// (comma list) pre-selects, e.g. the home CTA's "N matches in play" link.
 const route = useRoute()
 // Chip order is a past->future timeline, mirroring the page (oldest first).
 const STATUS_BUCKETS = {
@@ -40,8 +38,6 @@ const parseBuckets = (v: unknown): StatusBucket[] => [
 ]
 const fromQuery = parseBuckets(route.query.status)
 const activeBuckets = ref<StatusBucket[]>(fromQuery.length ? fromQuery : [...ALL_BUCKETS])
-// A query-only navigation (e.g. the home CTA's ?status=live link while the page
-// is already open) doesn't remount, so re-apply the filter when it changes.
 watch(
   () => route.query.status,
   (v) => {
@@ -308,7 +304,7 @@ watch(
   { immediate: true },
 )
 
-// Hash anchors (e.g. the home page's next-match CTA) point at rows that only
+// Hash anchors point at rows that only
 // exist once the query resolves AND the page is mounted - the router's own
 // hash scroll fires before either. Retry whenever the rendered list or mount
 // state changes, until the target exists. scrollIntoView honors the rows'
@@ -443,9 +439,13 @@ watch(
 // to fixtures doesn't fight this jump for the scroll position.
 function jumpToFirstUnpicked() {
   const id = firstOutstandingPickId(matches.value ?? [], predictedIds.value)
-  if (!id) return
+  if (id) revealMatch(id)
+}
+
+function revealMatch(id: string, liveOnly = false) {
   if (viewMode.value !== 'fixtures') viewMode.value = 'fixtures'
-  if (!activeBuckets.value.includes('upcoming')) activeBuckets.value = [...activeBuckets.value, 'upcoming']
+  if (liveOnly) activeBuckets.value = ['live']
+  else if (!activeBuckets.value.includes('upcoming')) activeBuckets.value = [...activeBuckets.value, 'upcoming']
   if (selectedCountries.value.length) selectedCountries.value = []
   const roundId = (matches.value ?? []).find((m) => m.id === id)?.roundId
   if (roundId && collapsedRounds.value.has(roundId)) {
@@ -553,6 +553,7 @@ watch(searchOpen, () => nextTick(updateListHeight))
         <LeaguePill />
       </div>
     </div>
+    <NextMatchCta v-if="matches" :matches="matches" @show-live="revealMatch($event, true)" @show-next="revealMatch($event)" />
     <div v-if="stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
       <div class="ng-card rounded-2xl border p-4 text-center" style="background: var(--p-content-background)">
         <div class="text-2xl font-extrabold tabular-nums" style="color: var(--p-primary-color)">{{ stats.totalPoints }}</div>

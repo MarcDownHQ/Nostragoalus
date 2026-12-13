@@ -1583,6 +1583,8 @@
     "dialog": { "lastRun": "Qu' ramey", "lastFailure": "luj ramey", "duration": "poH", "output": "much ramey", "error": "Qagh ramey", "noOutput": "much tu'lu'be'." }
   },
   "footer": {
+    "product": "Quj Daq",
+    "privacy": "pegh",
     "builtWith": "🇫🇷 vo' ♥️ lo'taHvIS chenmoHlu'",
     "source": "ngoq mung",
     "version": "Segh",

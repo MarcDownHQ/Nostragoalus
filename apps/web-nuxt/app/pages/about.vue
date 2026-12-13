@@ -77,7 +77,6 @@ const stack: { group: string; items: StackItem[] }[] = [
       { name: 'UnoCSS', logo: 'unocss', logoColor: '8b8b8b', desc: 'The instant on-demand atomic CSS engine', url: 'https://unocss.dev', license: 'MIT', licenseUrl: 'https://github.com/unocss/unocss/blob/main/LICENSE' },
       { name: 'TanStack Query', logo: 'https://tanstack.com/favicon-32x32.png', desc: 'Powerful asynchronous state management', url: 'https://tanstack.com/query', license: 'MIT', licenseUrl: 'https://github.com/TanStack/query/blob/main/LICENSE' },
       { name: 'TanStack Hotkeys', logo: 'https://tanstack.com/favicon-32x32.png', desc: 'Keyboard shortcut management', url: 'https://tanstack.com/hotkeys', license: 'MIT', licenseUrl: 'https://github.com/TanStack/hotkeys/blob/main/LICENSE' },
-      { name: 'Motion for Vue', logo: 'https://motion.dev/favicon.svg', desc: 'A modern animation library for Vue', url: 'https://motion.dev', license: 'MIT', licenseUrl: 'https://github.com/motiondivision/motion/blob/main/LICENSE.md' },
       { name: 'VueUse', logo: 'vueuse', desc: 'Collection of essential Vue composition utilities', url: 'https://vueuse.org', license: 'MIT', licenseUrl: 'https://github.com/vueuse/vueuse/blob/main/LICENSE' },
       { name: 'Nuxt I18n', logo: 'https://i18n.nuxtjs.org/icon.svg', desc: 'Internationalization for Nuxt', url: 'https://i18n.nuxtjs.org', license: 'MIT', licenseUrl: 'https://github.com/nuxt-modules/i18n/blob/main/LICENSE' },
       { name: 'Leaflet', logo: 'leaflet', desc: 'An open-source library for mobile-friendly interactive maps', url: 'https://leafletjs.com', license: 'BSD-2-Clause', licenseUrl: 'https://github.com/Leaflet/Leaflet/blob/main/LICENSE' },
@@ -148,7 +147,8 @@ const renderInline = (md: string): string =>
 
 <template>
   <PublicShell>
-    <div class="max-w-4xl mx-auto flex flex-col gap-12">
+    <div class="max-w-4xl w-full mx-auto flex flex-col gap-12">
+    <BannerArt />
     <div>
       <h1 class="text-3xl font-bold flex items-center gap-3"><img src="/brand/mark.svg" alt="" class="w-10 h-10" >{{ t('about.title') }}</h1>
       <p class="mt-3 max-w-2xl" style="color: var(--p-text-muted-color)">{{ t('about.intro') }}</p>

@@ -4,6 +4,6 @@
 // redirect to another site.
 export function safeNext(next: unknown, fallback = '/matches'): string {
   if (typeof next !== 'string' || !next) return fallback
-  if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return fallback
+  if (/[\t\r\n]/.test(next) || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return fallback
   return next
 }

@@ -85,7 +85,7 @@ async function signInGoogle() {
     <Message v-if="error" severity="error">{{ error }}</Message>
     <template v-if="verifySentTo">
       <Message severity="success">{{ t('auth.verifySent', { email: verifySentTo }) }}</Message>
-      <NuxtLink to="/login" class="text-sm text-center">{{ t('auth.goToSignIn') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/login', query: route.query.next ? { next } : {} }" class="text-sm text-center">{{ t('auth.goToSignIn') }}</NuxtLink>
     </template>
     <template v-else>
     <Message v-if="ssoWarn" severity="warn">

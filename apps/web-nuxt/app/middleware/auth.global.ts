@@ -23,5 +23,5 @@ export default defineNuxtRouteMiddleware(async (to) => {
   // caught by the actual API call the page makes.
   const { data, error } = await authClient.getSession()
   if (error) return
-  if (!data) return navigateTo('/login')
+  if (!data) return navigateTo({ path: '/login', query: { next: to.fullPath } }, { replace: true })
 })

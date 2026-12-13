@@ -2,6 +2,7 @@
 import { authClient } from '../../lib/auth-client'
 
 const { t } = useI18n()
+const route = useRoute()
 const code = ref('')
 const trustDevice = ref(true)
 const mode = ref<'totp' | 'backup' | 'otp'>('totp')
@@ -24,7 +25,7 @@ async function verify() {
       error.value = t('twofa.wrongCode')
       return
     }
-    await navigateTo('/matches')
+    await navigateTo(safeNext(route.query.next), { replace: true })
   } finally {
     loading.value = false
   }

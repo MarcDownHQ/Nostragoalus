@@ -299,7 +299,6 @@ export default defineNuxtConfig({
         '@tanstack/vue-query',
         'better-auth/client/plugins',
         'better-auth/vue',
-        'motion-v',
         'libsodium-wrappers-sumo',
       ],
     },

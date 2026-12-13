@@ -13,7 +13,8 @@ export const authClient = createAuthClient({
     twoFactorClient({
       // A sign-in that requires the second factor lands on the verification page.
       onTwoFactorRedirect() {
-        window.location.href = '/two-factor'
+        const next = new URLSearchParams(window.location.search).get('next')
+        window.location.href = next ? `/two-factor?next=${encodeURIComponent(next)}` : '/two-factor'
       },
     }),
   ],

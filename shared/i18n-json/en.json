@@ -1588,6 +1588,8 @@
     "dialog": { "lastRun": "Last run", "lastFailure": "Last failure", "duration": "Duration", "output": "Last output", "error": "Last error", "noOutput": "No output recorded." }
   },
   "footer": {
+    "product": "Product site",
+    "privacy": "Privacy",
     "builtWith": "Made with ♥️ from 🇫🇷",
     "source": "Source code",
     "version": "Version",

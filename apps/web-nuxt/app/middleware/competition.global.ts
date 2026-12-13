@@ -6,9 +6,10 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const seg = to.path.split('/')[1]
   if (LEGACY.has(seg)) {
     // the remembered competition is only checked against a resolved meta
-    await ensureCompetitionMeta()
+    const meta = await ensureCompetitionMeta()
+    if (seg === 'matches' && meta?.slugs.length === 0) return navigateTo('/leagues', { replace: true })
     const last = useLastCompetition()
-    return navigateTo(`/${last.value}${to.fullPath}`, { replace: true })
+    return navigateTo(`/${encodeURIComponent(last.value)}${to.fullPath}`, { replace: true })
   }
 
   // Garbage slugs should 404, not render an empty shell of a valid-looking page.

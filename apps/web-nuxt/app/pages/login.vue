@@ -72,7 +72,7 @@ async function submit() {
   unverified.value = false
   resent.value = false
   try {
-    const { error: err } = await signIn.email({ email: email.value, password: password.value })
+    const { data, error: err } = await signIn.email({ email: email.value, password: password.value })
     if (err) {
       // Unverified accounts are blocked here (better-auth returns 403). Show a
       // dedicated state with a manual resend rather than a raw error string.
@@ -83,7 +83,8 @@ async function submit() {
       error.value = err.message ?? 'Sign in failed'
       return
     }
-    await router.push(nextPath.value)
+    if (data && 'twoFactorRedirect' in data && data.twoFactorRedirect) return
+    await router.replace(nextPath.value)
   } finally {
     loading.value = false
   }
@@ -93,7 +94,8 @@ async function resendVerification() {
   resending.value = true
   error.value = ''
   try {
-    const { error: err } = await authClient.sendVerificationEmail({ email: email.value, callbackURL: '/verify-email' })
+    const callbackURL = nextPath.value === '/matches' ? '/verify-email' : `/verify-email?next=${encodeURIComponent(nextPath.value)}`
+    const { error: err } = await authClient.sendVerificationEmail({ email: email.value, callbackURL })
     if (err) {
       error.value = err.message ?? t('auth.resendFailed')
       return
@@ -125,38 +127,42 @@ async function signInPasskey() {
     error.value = res.error.message || t('passkeys.failed')
     return
   }
-  await router.push(nextPath.value)
+  await router.replace(nextPath.value)
 }
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 max-w-sm mx-auto mt-12">
-    <img src="/brand/mark.svg" alt="Nostragoalus" class="w-20 mx-auto" >
-    <h1 class="text-2xl font-bold">{{ t('auth.signIn') }}</h1>
-    <Message v-if="error" severity="error">{{ error }}</Message>
-    <Message v-if="unverified" severity="warn">
-      <div class="flex flex-col gap-2">
-        <span>{{ resent ? t('auth.verificationResent') : t('auth.emailNotVerified') }}</span>
-        <Button v-if="!resent" :label="t('auth.resendVerification')" size="small" :loading="resending" @click="resendVerification" />
+  <StarField />
+  <div class="max-w-xl mx-auto">
+    <BannerArt />
+    <div class="flex flex-col gap-3 max-w-sm mx-auto mt-6">
+      <h1 class="text-2xl font-bold">{{ t('auth.signIn') }}</h1>
+      <Message v-if="error" severity="error">{{ error }}</Message>
+      <Message v-if="unverified" severity="warn">
+        <div class="flex flex-col gap-2">
+          <span>{{ resent ? t('auth.verificationResent') : t('auth.emailNotVerified') }}</span>
+          <Button v-if="!resent" :label="t('auth.resendVerification')" size="small" :loading="resending" @click="resendVerification" />
+        </div>
+      </Message>
+      <Message v-if="redirecting" severity="info">{{ t('auth.ssoRedirect') }}</Message>
+      <!-- A real form so Enter submits via native form semantics (works the same
+           from any field) instead of per-input @keyup.enter handlers. -->
+      <form class="flex flex-col gap-3" @submit.prevent="next">
+        <InputText v-model="email" type="email" :placeholder="t('auth.email')" />
+        <div v-if="step === 'password'" ref="passwordWrap" class="flex flex-col gap-1">
+          <Password v-model="password" :placeholder="t('auth.password')" :feedback="false" toggle-mask :input-style="{ width: '100%' }" />
+          <NuxtLink :to="{ path: '/forgot-password', query: email ? { email } : {} }" class="text-xs self-end" style="color: var(--p-text-muted-color)">
+            {{ t('auth.forgot') }}
+          </NuxtLink>
+        </div>
+        <Button type="submit" :label="step === 'password' ? t('auth.signIn') : t('auth.continue')" :loading="loading" />
+      </form>
+      <div class="flex items-center gap-3 text-xs my-1" style="color: var(--p-text-muted-color)">
+        <div class="flex-1 border-t" style="border-color: var(--p-content-border-color)" />{{ t('auth.or') }}<div class="flex-1 border-t" style="border-color: var(--p-content-border-color)" />
       </div>
-    </Message>
-    <Message v-if="redirecting" severity="info">{{ t('auth.ssoRedirect') }}</Message>
-    <!-- A real form so Enter submits via native form semantics (works the same
-         from any field) instead of per-input @keyup.enter handlers. -->
-    <form class="flex flex-col gap-3" @submit.prevent="next">
-      <InputText v-model="email" type="email" :placeholder="t('auth.email')" />
-      <div v-if="step === 'password'" ref="passwordWrap" class="flex flex-col gap-1">
-        <Password v-model="password" :placeholder="t('auth.password')" :feedback="false" toggle-mask :input-style="{ width: '100%' }" />
-        <NuxtLink :to="{ path: '/forgot-password', query: email ? { email } : {} }" class="text-xs self-end" style="color: var(--p-text-muted-color)">
-          {{ t('auth.forgot') }}
-        </NuxtLink>
-      </div>
-      <Button type="submit" :label="step === 'password' ? t('auth.signIn') : t('auth.continue')" :loading="loading" />
-    </form>
-    <div class="flex items-center gap-3 text-xs my-1" style="color: var(--p-text-muted-color)">
-      <div class="flex-1 border-t" style="border-color: var(--p-content-border-color)" />{{ t('auth.or') }}<div class="flex-1 border-t" style="border-color: var(--p-content-border-color)" />
+      <Button :label="t('passkeys.signIn')" icon="pi pi-id-card" severity="secondary" outlined @click="signInPasskey" />
+      <NuxtLink :to="{ path: '/signup', query: route.query.next ? { next: route.query.next } : {} }" class="text-center rounded-lg border py-2 font-semibold hover:underline" style="color: var(--p-primary-color)">{{ t('auth.needAccount') }}</NuxtLink>
     </div>
-    <Button :label="t('passkeys.signIn')" icon="pi pi-id-card" severity="secondary" outlined @click="signInPasskey" />
-    <NuxtLink :to="{ path: '/signup', query: route.query.next ? { next: route.query.next } : {} }" class="text-sm text-center">{{ t('auth.needAccount') }}</NuxtLink>
+    <ClientOnly><LandingTeaser class="mt-6" /></ClientOnly>
   </div>
 </template>

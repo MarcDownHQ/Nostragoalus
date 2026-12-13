@@ -1583,6 +1583,8 @@
     "dialog": { "lastRun": "Dernière exécution", "lastFailure": "Dernier échec", "duration": "Durée", "output": "Dernière sortie", "error": "Dernière erreur", "noOutput": "Aucune sortie enregistrée." }
   },
   "footer": {
+    "product": "Site de présentation",
+    "privacy": "Confidentialité",
     "builtWith": "Fait avec ♥️ depuis la 🇫🇷",
     "source": "Code source",
     "version": "Version",

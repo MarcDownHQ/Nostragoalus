@@ -76,6 +76,8 @@ const lang = computed({
             <Button icon="pi pi-moon" text rounded severity="secondary" size="small" aria-label="Toggle theme" disabled />
           </template>
         </ClientOnly>
+        <a :href="locale === 'en' ? 'https://nostragoalus.marcdown.dev/' : `https://nostragoalus.marcdown.dev/${locale}/`" class="hover:underline">{{ t('footer.product') }}</a>
+        <a href="https://nostragoalus.marcdown.dev/privacy/" hreflang="en" class="hover:underline">{{ t('footer.privacy') }}</a>
         <NuxtLink to="/roadmap" class="hover:underline">{{ t('roadmap.title') }}</NuxtLink>
         <NuxtLink
           v-if="chainTampered"

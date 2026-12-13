@@ -1,19 +1,12 @@
 <script setup lang="ts">
-// Inline copy of public/brand/banner-wide.svg with three scroll-driven knobs,
-// so the pinned-bar transition is one continuous artwork (no second banner to
-// swap to): the planet shrinks in place, the subtitle fades, and the title
-// nudges down when the visible band gets slim. Regenerate from the source svg
-// if the artwork changes.
-defineProps<{ ballScale: number; subtitleOpacity: number; titleScale: number; titleShift: number }>()
-// An active skin swaps the football planet for that pony's head.
 const { skin } = useSkin()
 </script>
 
 <template>
   <svg
     viewBox="0 0 2752 832"
-    preserveAspectRatio="xMidYMid slice"
-    class="absolute inset-0 w-full h-full"
+    preserveAspectRatio="xMidYMid meet"
+    class="block w-full rounded-2xl overflow-hidden"
     role="img"
     aria-label="Nostragoalus - the football oracle"
   >
@@ -332,7 +325,6 @@ const { skin } = useSkin()
 <g transform="rotate(168 240 730)"><rect x="60" y="727" width="180" height="4" rx="2" fill="url(#comet)" opacity="0.7"/><circle cx="242" cy="729" r="5" fill="#ffffff" opacity="0.8"/></g>
 
 <!-- planet football -->
-<g :transform="`translate(640 416) scale(${ballScale}) translate(-640 -416)`">
 <g v-if="skin">
   <defs>
     <linearGradient id="ngHeadFade" x1="0" y1="0" x2="0" y2="1">
@@ -377,19 +369,14 @@ const { skin } = useSkin()
 <circle cx="960" cy="221" r="26" fill="#cfc6f7" opacity="0.85"/>
 <circle cx="952" cy="215" r="9" fill="#ffffff" opacity="0.8"/>
 </template>
-</g>
 
 <!-- wordmark -->
 <g font-family="Georgia, 'Palatino Linotype', 'Times New Roman', serif">
-<g :transform="`translate(1905 ${400 + titleShift}) scale(${titleScale}) translate(-1905 -400)`">
   <text x="1130" y="448" font-size="158" font-weight="700" letter-spacing="14" fill="url(#txt)">NOSTRAGOALUS</text>
-  <g :opacity="subtitleOpacity">
   <line x1="1138" y1="512" x2="1745" y2="512" stroke="#f4d488" stroke-width="3" opacity="0.75"/>
   <path d="M1775 498 Q1777.52 509.48 1789 512 Q1777.52 514.52 1775 526 Q1772.48 514.52 1761 512 Q1772.48 509.48 1775 498Z" fill="#f4d488" opacity="0.9"/>
   <line x1="1805" y1="512" x2="2412" y2="512" stroke="#f4d488" stroke-width="3" opacity="0.75"/>
   <text x="1380" y="588" font-size="54" letter-spacing="30" fill="#e9cd8d">THE FOOTBALL ORACLE</text>
-  </g>
-</g>
 </g>
 
 <rect x="0" y="0" width="2752" height="832" fill="url(#vign)"/>
