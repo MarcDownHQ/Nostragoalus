@@ -16,10 +16,10 @@ const published = release?.builtAt.slice(0, 10);
   <div class="wrap">
     <h2 id="get-heading">{landing.ctaTitle}</h2>
     <div class="ways">
-      <section class="way" aria-labelledby="get-web">
+      <section class="way play" aria-labelledby="get-web">
         <h3 id="get-web">goal.arzaroth.com</h3>
         <p>{landing.ctaSub}</p>
-        <a class="button" href={app}>{copy.home.getStarted}</a>
+        <a class="button" href={app}>{copy.site.open}</a>
       </section>
       <section class="way" id="android" aria-labelledby="get-android">
         <h3 id="get-android">{androidApp.title}</h3>
@@ -31,7 +31,7 @@ const published = release?.builtAt.slice(0, 10);
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15" />
                 </svg>
-                {androidApp.download}
+                {copy.site.apk}
               </a>
               <dl>
                 <div>
@@ -72,6 +72,8 @@ const published = release?.builtAt.slice(0, 10);
 </section>
 
 <style>
+  h2 { text-align: center; }
+
   .ways {
     margin-top: clamp(28px, 4vw, 44px);
     display: grid;
@@ -88,7 +90,7 @@ const published = release?.builtAt.slice(0, 10);
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 20px;
-    scroll-margin-top: calc(var(--header) + 16px);
+    min-width: 0;
   }
 
   h3 {
@@ -98,6 +100,18 @@ const published = release?.builtAt.slice(0, 10);
   .way > p {
     color: var(--muted);
   }
+
+  .play {
+    background: linear-gradient(135deg, #4f46e5, #047857);
+    color: white;
+    text-align: center;
+    justify-items: center;
+    align-content: center;
+    align-self: stretch;
+  }
+
+  .play p { color: white; }
+  .play .button { background: white; color: #3730a3; }
 
   .button svg {
     width: 20px;

@@ -1,0 +1,33 @@
+---
+import type { Copy } from '../copy';
+interface Props { copy: Copy }
+const { faq } = Astro.props.copy;
+const questions = [faq.q1, faq.q2, faq.q3, faq.q4, faq.q5, faq.q6, faq.q7, faq.q8, faq.q9, faq.q10, faq.q11];
+---
+
+<section class="wrap section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{faq.title}</h2>
+  <p class="lede">{faq.sub}</p>
+  {questions.map(({ q, a }) => (
+    <details name="faq">
+      <summary>{q}</summary>
+      <p>{a}</p>
+    </details>
+  ))}
+  <details name="faq">
+    <summary>{faq.formula.q}</summary>
+    <p>{faq.formula.a}</p>
+    <pre>{faq.formula.code}</pre>
+    <p>{faq.formula.example}</p>
+  </details>
+</section>
+
+<style>
+  section { max-width: 768px; }
+  h2, .lede { text-align: center; margin-inline: auto; }
+  .lede { margin-bottom: 32px; }
+  details { background: var(--paper); border-bottom: 1px solid var(--line); padding-inline: 20px; }
+  summary { padding-block: 18px; cursor: pointer; font-weight: 600; }
+  details p { padding-bottom: 16px; color: var(--muted); font-size: 14px; }
+  pre { font-size: 12px; overflow-x: auto; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+</style>

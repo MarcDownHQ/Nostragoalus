@@ -1,161 +1,75 @@
 ---
-import mark from '../../../web-nuxt/public/brand/mark.svg';
-import Stars from './Stars.astro';
+import banner from '../../../web-nuxt/public/brand/banner-wide.svg?raw';
 import { app, type Copy } from '../copy';
+import { release } from '../release';
 
-interface Props {
-  copy: Copy;
-}
-
+interface Props { copy: Copy }
 const { copy } = Astro.props;
 const { landing } = copy;
 ---
 
-<section class="hero" aria-labelledby="hero-heading">
-  <Stars />
-  <div class="wrap grid">
-    <div class="pitch">
-      <p class="eyebrow">{landing.subtitle}</p>
-      <h1 id="hero-heading">
-        <span>{landing.heroA}</span>
-        <span class="gold">{landing.heroB}</span>
-      </h1>
-      <p class="sub">{landing.sub}</p>
-      <div class="actions">
-        <a class="button" href={app}>{copy.home.getStarted}</a>
-        <a class="button ghost" href="#android">{copy.androidApp.footerLink}</a>
-      </div>
-    </div>
-    <div class="orb">
-      <img src={mark.src} alt="" width="420" height="366" fetchpriority="high" />
-    </div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="intro">
+  <div id="shade"></div>
+  <div id="banner" set:html={banner} />
+  <a id="cue" href="#pitch" aria-label={landing.scrollCue}><i class="pi pi-chevron-down"></i></a>
+</div>
+<section id="pitch" tabindex="-1" class="wrap">
+  <h1>{landing.heroA} <span>{landing.heroB}</span></h1>
+  <p>{landing.sub}</p>
+  <div class="actions">
+    <a class="button" href={app}>{copy.site.open} <i class="pi pi-arrow-right"></i></a>
+    {release && <a class="button ghost" href={release.url} download><i class="pi pi-android"></i>{copy.site.apk}</a>}
   </div>
 </section>
 
+<script>
+  import { starfield } from '../../../web-nuxt/app/components/starfield';
+  import { animateBanner } from '../banner';
+  const root = document.documentElement;
+  starfield(document.querySelector<HTMLCanvasElement>('#stars')!, () => root.dataset.theme === 'dark');
+  animateBanner();
+</script>
+
 <style>
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(60rem 38rem at 78% 34%, var(--night-high), transparent 70%),
-      radial-gradient(40rem 30rem at 8% 100%, #1b1f55, transparent 70%),
-      var(--night);
-    color: var(--star);
-    border-bottom: 1px solid rgba(244, 212, 136, 0.35);
-  }
-
-  :global([dir='rtl']) .hero {
-    background:
-      radial-gradient(60rem 38rem at 22% 34%, var(--night-high), transparent 70%),
-      radial-gradient(40rem 30rem at 92% 100%, #1b1f55, transparent 70%),
-      var(--night);
-  }
-
-  .grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    align-items: center;
-    gap: clamp(24px, 5vw, 64px);
-    padding-block: clamp(56px, 9vw, 120px);
-  }
-
-  .eyebrow {
-    color: var(--gold);
-  }
-
-  h1 {
-    margin-top: 18px;
-    font-size: clamp(40px, 6.4vw, 76px);
-    line-height: 1.05;
-  }
-
-  :global(html:lang(th)) h1,
-  :global(html:lang(ar)) h1 {
-    line-height: 1.4;
-  }
-
-  h1 span {
-    display: block;
-  }
-
-  .gold {
-    color: var(--gold);
-  }
-
-  .sub {
-    margin-top: 22px;
-    max-width: 34em;
-    font-size: clamp(18px, 1.6vw, 21px);
-    color: var(--star-muted);
-  }
-
-  .actions {
-    margin-top: 34px;
+  #stars, #shade { position: fixed; inset: 0; pointer-events: none; }
+  #stars { z-index: -1; }
+  #banner { aspect-ratio: 2752 / 832; background: #171436; overflow: hidden; }
+  #banner :global(svg) { display: block; width: 100%; height: 100%; }
+  #cue, #shade { display: none; }
+  #pitch {
     display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 24px;
+    margin-block: 48px var(--section);
   }
-
-  .actions .button {
-    background: var(--gold);
-    color: #1d1840;
-  }
-
-  .actions .button.ghost {
-    background: transparent;
-    border-color: rgba(207, 208, 255, 0.5);
-    color: var(--star);
-  }
-
-  .orb {
-    position: relative;
-    display: grid;
-    place-items: center;
-  }
-
-  .orb::before {
-    content: '';
-    position: absolute;
-    width: 86%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(169, 155, 255, 0.4), transparent);
-  }
-
-  .orb img {
-    position: relative;
-    width: min(100%, 420px);
-    animation: drift 9s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift {
-    from {
-      transform: translateY(-6px);
+  h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.1; max-width: 768px; font-weight: 800; }
+  h1 span { display: block; background: linear-gradient(90deg, #6366f1, #10b981); color: transparent; background-clip: text; }
+  p { max-width: 576px; font-size: 18px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    #intro.active { height: calc(720px + var(--bar)); }
+    .active #shade { display: block; background: #0b0a18; z-index: 20; }
+    .active #banner { position: fixed; left: 50%; transform: translateX(-50%); z-index: 22; pointer-events: none; }
+    .active #cue:not([hidden]) {
+      display: grid;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 23;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      color: white;
+      background: #171436cc;
+      border: 1px solid #ffffff50;
+      border-radius: 50%;
+      text-decoration: none;
     }
-
-    to {
-      transform: translateY(8px);
-    }
+    #cue i { animation: bob 1.6s ease-in-out infinite alternate; }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .orb img {
-      animation: none;
-    }
-  }
-
-  @media (max-width: 820px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-
-    .orb {
-      order: -1;
-    }
-
-    .orb img {
-      width: min(58%, 260px);
-    }
-  }
+  @keyframes bob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
 </style>

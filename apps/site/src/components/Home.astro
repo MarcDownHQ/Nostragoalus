@@ -4,6 +4,7 @@ import Hero from './Hero.astro';
 import Features from './Features.astro';
 import Scoring from './Scoring.astro';
 import Showcase from './Showcase.astro';
+import FAQ from './FAQ.astro';
 import Get from './Get.astro';
 import About from './About.astro';
 import { copy as read, type Lang } from '../copy';
@@ -23,7 +24,8 @@ const title = `${copy.landing.title} - ${copy.landing.subtitle}`;
     <Features copy={copy} />
     <Scoring copy={copy} />
     <Showcase copy={copy} />
-    <Get copy={copy} />
+    <FAQ copy={copy} />
     <About copy={copy} />
+    <Get copy={copy} />
   </main>
 </Base>

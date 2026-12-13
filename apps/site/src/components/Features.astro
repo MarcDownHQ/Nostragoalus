@@ -5,6 +5,11 @@ interface Props {
   copy: Copy;
 }
 
+const icons = {
+  scoring: 'bullseye', joker: 'star-fill', champion: 'trophy', bestScorer: 'user',
+  live: 'bolt', leagues: 'shield', bot: 'android', bracket: 'sitemap',
+  map: 'map', stats: 'chart-bar', ranking: 'users', competitions: 'flag',
+};
 const { landing } = Astro.props.copy;
 ---
 
@@ -15,7 +20,8 @@ const { landing } = Astro.props.copy;
     <ul>
       {
         featureKeys.map((key) => (
-          <li>
+          <li class="card">
+            <i aria-hidden="true" class={`pi pi-${icons[key]}`}></i>
             <h3>{landing.f[key].t}</h3>
             <p>{landing.f[key].d}</p>
           </li>
@@ -26,40 +32,26 @@ const { landing } = Astro.props.copy;
 </section>
 
 <style>
-  ul {
-    list-style: none;
-    margin: clamp(32px, 5vw, 56px) 0 0;
-    padding: 0;
+  h2, .lede { text-align: center; margin-inline: auto; }
+  ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
+  @media (min-width: 640px) { ul { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { ul { grid-template-columns: repeat(3, 1fr); } }
+  li { padding: 24px; }
+  i {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
+    place-items: center;
+    font-size: 18px;
+    color: #6366f1;
+    background: color-mix(in srgb, currentColor 16%, transparent);
   }
-
-  li {
-    padding: 26px 26px 30px;
-    background: var(--paper);
-  }
-
-  h3 {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    font-size: 22px;
-  }
-
-  h3::before {
-    content: '✦';
-    font-size: 14px;
-    color: var(--numeral);
-  }
-
-  li p {
-    margin-top: 10px;
-    font-size: 16px;
-    color: var(--muted);
-  }
+  .pi-star-fill, .pi-shield, .pi-users { color: #f59e0b; }
+  .pi-trophy, .pi-flag, .pi-chart-bar { color: #10b981; }
+  .pi-bolt, .pi-user { color: #f43f5e; }
+  .pi-android, .pi-map { color: #06b6d4; }
+  .pi-sitemap { color: #8b5cf6; }
+  h3 { margin-block: 12px; font-size: 17px; }
+  li p { font-size: 14px; color: var(--muted); }
 </style>

@@ -12,7 +12,7 @@ export const app = 'https://goal.arzaroth.com';
 export const source = 'https://github.com/MarcDownHQ/Nostragoalus';
 export const studio = 'https://marcdown.dev';
 export const contact = 'contact@marcdown.dev';
-export const policyDate = '2026-12-12';
+export const policyDate = '2026-12-13';
 
 export const names: Record<Lang, string> = {
   en: 'English',
@@ -27,6 +27,10 @@ export const rtl: readonly Lang[] = ['ar'];
 const site = {
   en: {
     skip: 'Skip to content',
+    open: 'Open Nostragoalus',
+    apk: 'Download for Android',
+    play: 'Play slideshow',
+    pause: 'Pause slideshow',
     features: 'Features',
     scoring: 'Scoring',
     screens: 'Screens',
@@ -35,6 +39,10 @@ const site = {
   },
   fr: {
     skip: 'Aller au contenu',
+    open: 'Ouvrir Nostragoalus',
+    apk: 'Télécharger pour Android',
+    play: 'Lire le diaporama',
+    pause: 'Suspendre le diaporama',
     features: 'Fonctionnalités',
     scoring: 'Barème',
     screens: 'Aperçu',
@@ -43,6 +51,10 @@ const site = {
   },
   th: {
     skip: 'ข้ามไปยังเนื้อหา',
+    open: 'เปิด Nostragoalus',
+    apk: 'ดาวน์โหลดสำหรับ Android',
+    play: 'เล่นสไลด์',
+    pause: 'หยุดสไลด์ชั่วคราว',
     features: 'ฟีเจอร์',
     scoring: 'การคิดคะแนน',
     screens: 'ภาพตัวอย่าง',
@@ -51,6 +63,10 @@ const site = {
   },
   ar: {
     skip: 'انتقل إلى المحتوى',
+    open: 'افتح Nostragoalus',
+    apk: 'تنزيل لأندرويد',
+    play: 'تشغيل عرض الشرائح',
+    pause: 'إيقاف عرض الشرائح مؤقتاً',
     features: 'المزايا',
     scoring: 'احتساب النقاط',
     screens: 'لقطات',
@@ -59,6 +75,10 @@ const site = {
   },
   tlh: {
     skip: 'yIjaH',
+    open: 'Nostragoalus yIpoSmoH',
+    apk: 'AndroidvaD yISuq',
+    play: 'mIlloghmey yIcha’',
+    pause: 'yImev',
     features: 'laHmey',
     scoring: "mI'",
     screens: 'mIllogh',
@@ -70,8 +90,8 @@ const site = {
 const shared = { en, fr, th, ar, tlh };
 
 export function copy(lang: Lang) {
-  const { landing, about, androidApp, home, footer, prefs } = shared[lang];
-  return { lang, landing, about, androidApp, home, footer, language: prefs.language, site: site[lang] };
+  const { landing, about, androidApp, faq, wrapped, footer, prefs } = shared[lang];
+  return { lang, landing, about, androidApp, faq, wrapped, footer, prefs, language: prefs.language, site: site[lang] };
 }
 
 export type Copy = ReturnType<typeof copy>;

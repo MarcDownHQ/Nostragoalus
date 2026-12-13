@@ -24,6 +24,11 @@ const home = localPath(copy.lang, '/');
       <a href={`${home}#screens`}>{copy.site.screens}</a>
       <a href={`${home}#android`}>{copy.androidApp.footerLink}</a>
     </nav>
+    <select id="theme" hidden aria-label={copy.prefs.theme}>
+      <option value="system">{copy.prefs.theme_system}</option>
+      <option value="light">{copy.prefs.theme_light}</option>
+      <option value="dark">{copy.prefs.theme_dark}</option>
+    </select>
     {
       translated && (
         <details class="languages">
@@ -58,13 +63,13 @@ const home = localPath(copy.lang, '/');
   .header {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 40;
     height: var(--header);
-    background: color-mix(in srgb, var(--night) 84%, transparent);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(244, 212, 136, 0.18);
-    color: var(--star);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
   }
 
   .bar {
@@ -72,7 +77,7 @@ const home = localPath(copy.lang, '/');
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 10px;
   }
 
   .brand {
@@ -80,39 +85,57 @@ const home = localPath(copy.lang, '/');
     align-items: center;
     gap: 10px;
     font-family: var(--display);
-    font-size: 20px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--star);
+    font-size: 18px;
+    font-weight: 800;
+    margin-inline-end: auto;
+    color: var(--ink);
     text-decoration: none;
   }
 
   nav {
     display: flex;
-    gap: clamp(18px, 3vw, 36px);
+    gap: 20px;
+    margin-inline-end: auto;
     font-size: 15px;
     font-weight: 500;
   }
 
   nav a {
-    color: var(--star-muted);
+    color: var(--muted);
     text-decoration: none;
   }
 
   nav a:hover {
-    color: var(--gold);
+    color: var(--accent-text);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1040px) {
     nav {
       display: none;
     }
   }
 
-  @media (max-width: 420px) {
+  @media (max-width: 590px) {
     .brand span {
       display: none;
     }
+  }
+
+  select {
+    max-width: 32vw;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px;
+  }
+
+  .brand span {
+    background: linear-gradient(90deg, #6366f1, #10b981);
+    background-clip: text;
+    color: transparent;
   }
 
   .languages {
@@ -125,11 +148,11 @@ const home = localPath(copy.lang, '/');
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    border: 1px solid rgba(207, 208, 255, 0.22);
+    border: 1px solid var(--line);
     border-radius: 999px;
     cursor: pointer;
     list-style: none;
-    color: var(--star);
+    color: var(--ink);
   }
 
   summary::-webkit-details-marker {
@@ -152,8 +175,8 @@ const home = localPath(copy.lang, '/');
     margin: 0;
     padding: 8px;
     list-style: none;
-    background: var(--night-mid);
-    border: 1px solid rgba(207, 208, 255, 0.22);
+    background: var(--paper);
+    border: 1px solid var(--line);
     border-radius: 14px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
   }
@@ -162,7 +185,7 @@ const home = localPath(copy.lang, '/');
     display: block;
     padding: 8px 12px;
     border-radius: 8px;
-    color: var(--star);
+    color: var(--ink);
     text-decoration: none;
   }
 
@@ -171,6 +194,6 @@ const home = localPath(copy.lang, '/');
   }
 
   li a[aria-current] {
-    color: var(--gold);
+    color: var(--accent-text);
   }
 </style>

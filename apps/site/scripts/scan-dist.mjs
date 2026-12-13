@@ -69,9 +69,12 @@ function broken(reference, file) {
 
 for (const [file, html] of documents) {
   const name = relative(dist, file);
-  if (/<script/i.test(html)) {
-    failures.push(`${name}: carries a script, which the Content-Security-Policy in _headers blocks`);
+  for (const [tag] of html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)) {
+    if (!/^<script (?:type="module" )?src="\/(?:theme|_astro\/[\w.-]+)\.js"><\/script>$/.test(tag)) {
+      failures.push(`${name}: expected an external site script`);
+    }
   }
+  if (/\son\w+=/i.test(html)) failures.push(`${name}: inline event handler`);
   if (/<style|\sstyle=/i.test(html)) {
     failures.push(`${name}: carries an inline style, which the Content-Security-Policy in _headers blocks`);
   }

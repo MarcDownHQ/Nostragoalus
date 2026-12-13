@@ -1,5 +1,5 @@
-<svg width="2752" height="832" viewBox="0 0 2752 832" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Nostragoalus — the football oracle</title>
+<svg width="2752" height="832" preserveAspectRatio="xMidYMid slice" viewBox="0 0 2752 832" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Nostragoalus - the football oracle</title>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#171436"/><stop offset="0.45" stop-color="#221d4e"/><stop offset="0.75" stop-color="#2b2566"/><stop offset="1" stop-color="#181538"/>
@@ -313,7 +313,7 @@
 <g transform="rotate(-14 1980 120)"><rect x="1700" y="117" width="280" height="5" rx="2.5" fill="url(#comet)"/><circle cx="1982" cy="119.5" r="7" fill="#ffffff" opacity="0.95"/></g>
 <g transform="rotate(168 240 730)"><rect x="60" y="727" width="180" height="4" rx="2" fill="url(#comet)" opacity="0.7"/><circle cx="242" cy="729" r="5" fill="#ffffff" opacity="0.8"/></g>
 
-<!-- planet football -->
+<g id="planet">
 <circle cx="640" cy="416" r="430" fill="url(#planetGlow)"/>
 <g transform="rotate(-14 640 416)">
   <path d="M 248 416 A 392 104 0 0 0 1032 416" stroke="url(#ringG)" stroke-width="13" fill="none" opacity="0.9"/>
@@ -342,13 +342,15 @@
 <circle cx="960" cy="221" r="26" fill="#cfc6f7" opacity="0.85"/>
 <circle cx="952" cy="215" r="9" fill="#ffffff" opacity="0.8"/>
 
-<!-- wordmark -->
-<g font-family="Georgia, 'Palatino Linotype', 'Times New Roman', serif">
+</g>
+<g id="wordmark" font-family="Georgia, 'Palatino Linotype', 'Times New Roman', serif">
   <text x="1130" y="448" font-size="158" font-weight="700" letter-spacing="14" fill="url(#txt)">NOSTRAGOALUS</text>
+  <g id="subtitle">
   <line x1="1138" y1="512" x2="1745" y2="512" stroke="#f4d488" stroke-width="3" opacity="0.75"/>
   <path d="M1775 498 Q1777.52 509.48 1789 512 Q1777.52 514.52 1775 526 Q1772.48 514.52 1761 512 Q1772.48 509.48 1775 498Z" fill="#f4d488" opacity="0.9"/>
   <line x1="1805" y1="512" x2="2412" y2="512" stroke="#f4d488" stroke-width="3" opacity="0.75"/>
   <text x="1380" y="588" font-size="54" letter-spacing="30" fill="#e9cd8d">THE FOOTBALL ORACLE</text>
+  </g>
 </g>
 
 <rect x="0" y="0" width="2752" height="832" fill="url(#vign)"/>

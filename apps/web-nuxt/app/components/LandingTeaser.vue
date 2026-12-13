@@ -2,9 +2,6 @@
 import { flagUrl } from '../utils/format'
 import { pickNextMatch } from '../utils/landing'
 
-// Signed-out social proof on the landing hero: the soonest fixture plus
-// name-free aggregate counts. Every piece is conditional, so the strip stays
-// clean while the data is thin (pre-tournament) and fills in on its own.
 const { t } = useI18n()
 const { data: matches } = useMatches()
 const { data: stats } = usePublicStats()

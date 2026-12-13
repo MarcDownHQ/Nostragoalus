@@ -14,12 +14,12 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource/marcellus": "^5.3.1",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "primeicons": "7.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.62.1",
     "typescript": "~5.9.3",
     "wrangler": "4.167.0"
   },
