@@ -7,6 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },
   vite: {
+    tsconfig: 'tsconfig.json',
     build: { assetsInlineLimit: 0 },
     server: { fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))] } },
   },

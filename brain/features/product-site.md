@@ -30,6 +30,10 @@ and `pnpm-lock.yaml`, so it is installed and run on its own
 | `apps/web-nuxt/app/components/starfield.ts` | The same star field as the app sign-in page |
 | `apps/site/src/release.json` | The Android build on offer (below) |
 
+Vite uses the site's own `tsconfig.json` for all imports. Otherwise it looks up
+the star field's nearest config, which extends a generated file under `.nuxt/`.
+The site workflow installs only Astro and its dependencies, so that file is absent.
+
 A change to any of these changes the site, and the next push to `master` publishes
 it. The copy object is typed as the union of the five locale files, so removing or
 renaming a key the site reads fails `astro check` while the web gate stays green.
