@@ -41,7 +41,6 @@ test('an admin changes the default competition and a cookie-less landing follows
   await dismissOnboarding(page)
 
   await page.goto('/admin?section=competitions')
-  await page.waitForLoadState('networkidle')
 
   // Scoped to the competitions section: the admin page keeps every other
   // section mounted, so an unscoped combobox or `Save` can match a neighbour.
@@ -70,7 +69,6 @@ test('an admin changes the default competition and a cookie-less landing follows
 
   // Reloading proves it persisted rather than only moving the local draft.
   await page.reload()
-  await page.waitForLoadState('networkidle')
   await expect(section.getByRole('combobox').first()).toContainText(E2E_ALT_SLUG)
 
   // The payoff: a visitor with no remembered competition is pointed at the new
@@ -78,7 +76,6 @@ test('an admin changes the default competition and a cookie-less landing follows
   // stored setting wins rather than coincidentally agreeing with the fallback.
   await page.context().clearCookies({ name: 'ng-competition' })
   await page.goto('/')
-  await page.waitForLoadState('networkidle')
   await expect(page).toHaveURL(`/${E2E_ALT_SLUG}/matches`)
   await page.goto(`/${seeded.slug}/matches`)
   await expect(page.getByRole('button', { name: 'Make your pick' })).toBeVisible()

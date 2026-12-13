@@ -91,6 +91,19 @@ export async function seedCompetitionWithMatch(): Promise<SeededFixture> {
   return { competitionId: rows[0].competition_id, matchId: rows[0].match_id, slug: E2E_SLUG, home, away }
 }
 
+export async function seedLiveFixture(matchId: string, status: 'LIVE' | 'SUSPENDED' | 'PAUSED') {
+  const { rows } = await db().query<{ id: string }>(
+    `insert into match (id, competition_id, provider_match_id, round_id, stage, group_name,
+                       home_team, away_team, home_team_code, away_team_code, kickoff_time, status,
+                       full_time_home, full_time_away)
+     select gen_random_uuid(), competition_id, $2, round_id, stage, group_name,
+            home_team, away_team, home_team_code, away_team_code, now() - interval '30 minutes', $3, 2, 1
+     from match where id = $1 returning id`,
+    [matchId, `e2e-${status}`, status],
+  )
+  return rows[0]!.id
+}
+
 // Seed a crowd of synthetic users each predicting the match, so the bots have a
 // consensus to derive from (MODE needs >= 5 distinct predictors). Emails share
 // the `bot-crowd-` prefix that cleanup() sweeps. Predictions are inserted

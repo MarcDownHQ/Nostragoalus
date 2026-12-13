@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { ADMIN, dismissOnboarding, typeInto } from './helpers/auth'
-import { cleanup, closeDb, seedCompetitionWithMatch } from './helpers/db'
+import { ADMIN, dismissOnboarding, signIn, typeInto } from './helpers/auth'
+import { cleanup, closeDb, seedCompetitionWithMatch, seedLiveFixture } from './helpers/db'
 
 test.afterAll(async () => {
   await cleanup()
@@ -26,15 +26,41 @@ test('sign-in restores a protected link and the logo goes to the same competitio
   await page.goto(destination)
   await expect(page).toHaveURL(/\/login\?next=/)
   expect(new URL(page.url()).searchParams.get('next')).toBe(destination)
-  await page.waitForLoadState('networkidle')
+  await expect(page.locator('main canvas')).toHaveAttribute('width', /[1-9]/)
   await typeInto(page.locator('input[type=email]'), ADMIN.email)
   await page.getByRole('button', { name: 'Continue', exact: true }).click()
+  const forgot = page.locator('a[href^="/forgot-password"]')
+  const href = await forgot.getAttribute('href')
+  expect(new URL(href!, page.url()).searchParams.get('next')).toBe(destination)
   await typeInto(page.locator('input[type=password]'), ADMIN.password)
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
   await expect(page).toHaveURL(destination)
   await dismissOnboarding(page)
   await page.locator('.logo-home').click()
   await expect(page).toHaveURL(`/${slug}/matches`)
+  await page.goto(`/${slug}/matches?status=live`)
+  await expect(page.getByRole('button', { name: 'Make your pick' })).toBeVisible()
+  await expect(page.locator(`#match-${matchId}`)).toHaveCount(0)
   await page.getByRole('button', { name: 'Make your pick' }).click()
   await expect(page.locator(`#match-${matchId}`)).toBeInViewport()
+})
+
+test('one live match links to its score, several reveal the live fixtures', async ({ page }) => {
+  const { slug, matchId } = await seedCompetitionWithMatch()
+  const liveId = await seedLiveFixture(matchId, 'LIVE')
+  await seedLiveFixture(matchId, 'SUSPENDED')
+  await signIn(page, ADMIN)
+  await dismissOnboarding(page)
+  await page.goto(`/${slug}/matches?status=upcoming`)
+  const action = page.getByRole('complementary', { name: 'Live now' })
+  await expect(action).toContainText('2 - 1')
+  await expect(action.getByRole('link', { name: 'Watch' })).toHaveAttribute('href', `/${slug}/matches/${liveId}`)
+  const otherId = await seedLiveFixture(matchId, 'PAUSED')
+  await page.reload()
+  await expect(action).toContainText('2 matches in play')
+  await expect(page.locator(`#match-${matchId}`)).toBeVisible()
+  await action.getByRole('button', { name: 'Watch' }).click()
+  await expect(page.locator(`#match-${liveId}`)).toBeInViewport()
+  await expect(page.locator(`#match-${otherId}`)).toBeVisible()
+  await expect(page.locator(`#match-${matchId}`)).toHaveCount(0)
 })

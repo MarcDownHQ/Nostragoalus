@@ -11,7 +11,7 @@ test('forgot password -> reset link -> sign in with new password', async ({ page
   await signUp(page, user) // verified + logged in
   await page.context().clearCookies() // forget the session
 
-  await page.goto('/forgot-password')
+  await page.goto('/forgot-password?next=%2Faccount')
   await page.waitForLoadState('networkidle')
   const email = page.locator('input[type="email"]')
   await typeInto(email, user.email)
@@ -27,6 +27,8 @@ test('forgot password -> reset link -> sign in with new password', async ({ page
   await pw.nth(1).press('Enter')
   await expect(page.getByText('you can sign in now')).toBeVisible()
 
+  await expect(page).toHaveURL(/\/login\?next=/)
+  expect(new URL(page.url()).searchParams.get('next')).toBe('/account')
   await signIn(page, { ...user, password: newPassword })
 })
 
