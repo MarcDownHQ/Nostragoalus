@@ -35,6 +35,48 @@ test('the banner docks, returns at the top and stays out of the way of the downl
   await expect(page.locator('#subtitle')).toHaveAttribute('opacity', '1');
 });
 
+test('the banner eases out of the dock after scrolling back to the top', async ({ page }) => {
+  await page.goto(origin);
+  const banner = page.locator('#banner');
+  await page.evaluate(() => window.scrollTo({ top: 850, behavior: 'instant' }));
+  await expect(banner).toHaveCSS('height', '100px');
+  await page.evaluate(() => window.scrollTo({ top: 180, behavior: 'instant' }));
+  await expect(banner).toHaveCSS('height', '100px');
+  const heights = await banner.evaluate(async el => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const samples = [];
+    for (let i = 0; i < 12; i++) {
+      await new Promise(requestAnimationFrame);
+      samples.push(el.getBoundingClientRect().height);
+    }
+    return samples;
+  });
+  const expanded = page.viewportSize()!.height * 0.4;
+  expect(new Set(heights.filter(h => h > 100 && h < expanded)).size).toBeGreaterThan(3);
+  await expect(banner).toHaveCSS('height', `${expanded}px`);
+  await expect(page.locator('#cue')).toBeVisible();
+});
+
+test('the original cards, score panel, accordion, call to action and footer retain their layout', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+  await page.goto(origin);
+  const card = page.locator('#features li').first();
+  await expect(card).toHaveCSS('gap', '12px');
+  await expect(card.locator('h3')).toHaveCSS('font-size', '18.72px');
+  await expect(card.locator('p')).toHaveCSS('margin-top', '14px');
+  await expect(page.locator('.points').first()).toHaveCSS('color', 'rgb(251, 191, 36)');
+  await expect(page.locator('#scoring .golden-boot')).toBeVisible();
+  await expect(page.locator('summary').first()).toHaveCSS('list-style-type', 'none');
+  await expect(page.locator('#get img')).toBeVisible();
+  await expect(page.locator('#get a')).toHaveAttribute('href', 'https://goal.arzaroth.com/matches');
+  await expect(page.locator('#android')).toBeHidden();
+  await page.locator('footer .languages summary').click();
+  await page.locator('footer a[hreflang="fr"]').click();
+  await expect(page).toHaveURL(origin + '/fr/');
+  await page.locator('footer a[href="/fr/#android"]').click();
+  await expect(page.locator('#android code')).toBeVisible();
+});
+
 test('the first click on an exposed action works while the banner is shrinking', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(origin);
@@ -65,12 +107,14 @@ test('a saved theme switches the screenshots and reduced motion leaves the banne
   await first.scrollIntoViewIfNeeded();
   await expect(first).toHaveJSProperty('complete', true);
   const light = await first.evaluate(img => (img as HTMLImageElement).currentSrc);
-  await page.selectOption('#theme', 'dark');
+  await expect(page.locator('footer #theme .pi-moon')).toBeVisible();
+  await page.locator('#theme').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect.poll(() => first.evaluate(img => (img as HTMLImageElement).currentSrc)).not.toBe(light);
   await page.reload();
-  await expect(page.locator('#theme')).toHaveValue('dark');
-  await page.selectOption('#theme', 'system');
+  await expect(page.locator('footer #theme .pi-sun')).toBeVisible();
+  await page.locator('#theme').click();
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('.autoplay')).toHaveAccessibleName('Play slideshow');
 });
@@ -96,7 +140,7 @@ test('mobile pages fit in both directions and the carousel and FAQ work', async 
     await expect(page.locator('.dot').nth(1)).toHaveAttribute('aria-current', 'true');
     await page.locator('details[name=faq] summary').last().click();
     await expect(page.locator('pre')).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
 
@@ -106,6 +150,7 @@ test.describe('without scripts', () => {
   test('the app, Android section and FAQ remain accessible', async ({ page }) => {
     await page.goto(origin);
     await expect(page.locator('#pitch a').first()).toBeVisible();
+    await page.locator('footer a[href="/#android"]').click();
     await expect(page.locator('#android')).toBeVisible();
     await expect(page.locator('details[name=faq]')).toHaveCount(12);
   });
