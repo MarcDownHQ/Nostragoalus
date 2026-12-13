@@ -49,14 +49,13 @@ const { landing } = Astro.props.copy;
 
 <style>
   .wrap {
-    --score: light-dark(#b45309, #fbbf24);
     display: flex;
     flex-direction: column;
     gap: 32px;
     border-radius: 24px;
     text-align: center;
     padding: 32px;
-    background: color-mix(in srgb, var(--score) 7%, var(--paper));
+    background: color-mix(in srgb, var(--accent) 7%, var(--paper));
   }
   .heading { display: flex; flex-direction: column; gap: 8px; }
   ol, ul { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 20px; }
@@ -67,7 +66,7 @@ const { landing } = Astro.props.copy;
   }
   ol li { padding: 20px; overflow-wrap: anywhere; }
   @media (max-width: 420px) { ol li { padding-inline: 8px; } }
-  .points { display: block; font-size: 36px; line-height: 40px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--score); }
+  .points { display: block; font-size: 36px; line-height: 40px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
   .label { display: block; font-weight: 500; margin-top: 4px; }
   ul { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   ul li { border-radius: 999px; padding: 6px 12px; }
