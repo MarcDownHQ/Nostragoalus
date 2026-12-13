@@ -46,13 +46,14 @@ test('the banner eases out of the dock after scrolling back to the top', async (
     window.scrollTo({ top: 0, behavior: 'instant' });
     const samples = [];
     for (let i = 0; i < 12; i++) {
+      if (i === 3) window.dispatchEvent(new Event('resize'));
       await new Promise(requestAnimationFrame);
       samples.push(el.getBoundingClientRect().height);
     }
     return samples;
   });
   const expanded = page.viewportSize()!.height * 0.4;
-  expect(new Set(heights.filter(h => h > 100 && h < expanded)).size).toBeGreaterThan(3);
+  expect(new Set(heights.slice(3).filter(h => h > 100 && h < expanded)).size).toBeGreaterThan(3);
   await expect(banner).toHaveCSS('height', `${expanded}px`);
   await expect(page.locator('#cue')).toBeVisible();
 });
@@ -60,6 +61,7 @@ test('the banner eases out of the dock after scrolling back to the top', async (
 test('the original cards, score panel, accordion, call to action and footer retain their layout', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
   await page.goto(origin);
+  await expect(page.locator('header .button')).toHaveAttribute('href', 'https://goal.arzaroth.com/login');
   const card = page.locator('#features li').first();
   await expect(card).toHaveCSS('gap', '12px');
   await expect(card.locator('h3')).toHaveCSS('font-size', '18.72px');
@@ -75,6 +77,17 @@ test('the original cards, score panel, accordion, call to action and footer reta
   await expect(page).toHaveURL(origin + '/fr/');
   await page.locator('footer a[href="/fr/#android"]').click();
   await expect(page.locator('#android code')).toBeVisible();
+});
+
+test('unknown fragments keep the intro and the footer language menu clears the docked banner', async ({ page }) => {
+  await page.goto(origin + '/fr/#missing');
+  await expect(page.locator('#cue')).toBeVisible();
+  await page.setViewportSize({ width: 667, height: 320 });
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect(page.locator('#banner')).toHaveCSS('height', '100px');
+  await page.locator('.languages summary').click();
+  await page.locator('.languages a[hreflang="en"]').click();
+  await expect(page).toHaveURL(origin + '/');
 });
 
 test('the first click on an exposed action works while the banner is shrinking', async ({ page }) => {
