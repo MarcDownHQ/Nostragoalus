@@ -58,6 +58,22 @@ test('the banner eases out of the dock after scrolling back to the top', async (
   await expect(page.locator('#cue')).toBeVisible();
 });
 
+test('navigation and scoring use the default app colors in both themes', async ({ page }) => {
+  for (const [colorScheme, text, accent] of [
+    ['dark', 'rgb(255, 255, 255)', 'rgb(129, 140, 248)'],
+    ['light', 'rgb(58, 63, 91)', 'rgb(79, 70, 229)'],
+  ] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto(origin);
+    const links = page.locator('header nav a');
+    await expect(links).toHaveCount(4);
+    for (const link of await links.all()) await expect(link).toHaveCSS('color', text);
+    await links.first().hover();
+    await expect(links.first()).toHaveCSS('color', text);
+    await expect(page.locator('#scoring .points').first()).toHaveCSS('color', accent);
+  }
+});
+
 test('the original cards, score panel, accordion, call to action and footer retain their layout', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
   await page.goto(origin);
@@ -66,7 +82,6 @@ test('the original cards, score panel, accordion, call to action and footer reta
   await expect(card).toHaveCSS('gap', '12px');
   await expect(card.locator('h3')).toHaveCSS('font-size', '18.72px');
   await expect(card.locator('p')).toHaveCSS('margin-top', '14px');
-  await expect(page.locator('.points').first()).toHaveCSS('color', 'rgb(251, 191, 36)');
   await expect(page.locator('#scoring .golden-boot')).toBeVisible();
   await expect(page.locator('summary').first()).toHaveCSS('list-style-type', 'none');
   await expect(page.locator('#get img')).toBeVisible();
