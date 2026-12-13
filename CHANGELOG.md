@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+## [5.5.0] - 2026-12-13
+
 ### Changed
 
 - The original animated welcome page now lives at nostragoalus.marcdown.dev. Open the game or download the Android app there.

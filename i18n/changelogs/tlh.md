@@ -5,6 +5,8 @@ naDev Nostragoalus choHmey potlh Hoch qonlu'.
 
 ## [Unreleased]
 
+## [5.5.0] - 2026-12-13
+
 ### choHpu'
 
 - DaH nostragoalus.marcdown.dev DaqDaq vanmeH nav wa'DIch tu'lu'. vIH mIlloghmey. pa' Quj DapoSmoHlaH pagh Android Quj DaSuqlaH.
