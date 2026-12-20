@@ -39,6 +39,12 @@ blames ESPN for it. The run also prints `canary-verdict: <green|drift|unreachabl
 which the workflow greps, because an exit code alone cannot be trusted to have
 come from the canary rather than from pnpm.
 
+A 4xx on a route the app reads counts as drift (`UpstreamRejected`), not as an
+outage, and is not retried - except a **401 or 403**, which `fetchJson` asks once
+more after 30 seconds. Pulselive's edge refuses a GitHub runner on the World
+Rugby event catalog now and then while answering the same route 200 minutes
+later; a refusal that survives the pause still goes red.
+
 ## Three levels of demand
 
 `scripts/canary/ledger.ts`. Each upstream object has a table of
