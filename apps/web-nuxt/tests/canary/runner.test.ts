@@ -179,6 +179,29 @@ describe('fetchJson', () => {
     expect(impl).toHaveBeenCalledTimes(1)
   })
 
+  it('asks a 401 or 403 once more after a long pause, and passes if it is let in', async () => {
+    for (const status of [401, 403]) {
+      const sleep = vi.fn(async () => {})
+      let call = 0
+      const impl = vi.fn(async () => (++call === 1 ? new Response('', { status }) : ok({ ok: true })))
+      await expect(
+        fetchJson('https://e.test', { fetchImpl: impl as never, sleep, refusalPauseMs: 30_000 }),
+      ).resolves.toEqual({ ok: true })
+      expect(impl).toHaveBeenCalledTimes(2)
+      expect(sleep).toHaveBeenCalledExactlyOnceWith(30_000)
+    }
+  })
+
+  it('reports a 401 that is still refused after the pause as drift', async () => {
+    const sleep = vi.fn(async () => {})
+    const impl = vi.fn(async () => new Response('', { status: 401 }))
+    const failure = fetchJson('https://e.test', { fetchImpl: impl as never, sleep })
+    await expect(failure).rejects.toBeInstanceOf(UpstreamRejected)
+    await expect(failure).rejects.toMatchObject({ status: 401 })
+    expect(impl).toHaveBeenCalledTimes(2)
+    expect(sleep).toHaveBeenCalledTimes(1)
+  })
+
   it('treats 429 as weather rather than drift, and does not hammer it', async () => {
     const sleep = vi.fn(async () => {})
     const impl = vi.fn(async () => new Response('', { status: 429 }))
