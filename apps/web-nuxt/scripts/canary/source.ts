@@ -70,6 +70,7 @@ const ATTEMPTS = 2
 // Long enough that a blip is actually waited out rather than re-hit within the
 // same millisecond, short enough not to dominate the run.
 const RETRY_PAUSE_MS = 1_500
+const REFUSAL_PAUSE_MS = 30_000
 // The providers pace themselves at one request a second against these same
 // hosts (see RateLimiter in each adapter). A canary that bursts is a canary
 // that earns the 429 it then reports as an outage.
@@ -79,6 +80,7 @@ export interface FetchOptions {
   headers?: Record<string, string>
   timeoutMs?: number
   attempts?: number
+  refusalPauseMs?: number
   fetchImpl?: typeof fetch
   limiter?: RateLimiter
   sleep?: (ms: number) => Promise<void>
@@ -90,6 +92,10 @@ export function describeError(error: unknown): string {
 
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
+function isAccessRefusal(status: number): boolean {
+  return status === 401 || status === 403
+}
+
 /** A 4xx that means "this thing is gone", as opposed to "slow down" or "later". */
 function isRejection(status: number): boolean {
   if (status === 408 || status === 429) return false
@@ -98,13 +104,21 @@ function isRejection(status: number): boolean {
 
 /**
  * A JSON body, or Unreachable / UpstreamRejected. Two attempts with a pause
- * between them, so a one-second blip upstream does not light the alarm.
+ * between them, so a one-second blip upstream does not light the alarm, and a
+ * 401/403 asked once more after a longer pause before it counts as a refusal.
  *
  * Headers are the provider's own, passed in by each source rather than invented
  * here - the canary is meant to see what the app sees.
  */
 export async function fetchJson<T>(url: string, options: FetchOptions = {}): Promise<T> {
-  return await fetchWithRetries<T>(url, options)
+  try {
+    return await fetchWithRetries<T>(url, options)
+  } catch (error) {
+    if (!(error instanceof UpstreamRejected) || !isAccessRefusal(error.status)) throw error
+    const sleep = options.sleep ?? defaultSleep
+    await sleep(options.refusalPauseMs ?? REFUSAL_PAUSE_MS)
+    return await fetchWithRetries<T>(url, options)
+  }
 }
 
 async function fetchWithRetries<T>(url: string, options: FetchOptions): Promise<T> {
