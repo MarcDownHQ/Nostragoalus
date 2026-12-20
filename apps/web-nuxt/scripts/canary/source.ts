@@ -104,6 +104,10 @@ function isRejection(status: number): boolean {
  * here - the canary is meant to see what the app sees.
  */
 export async function fetchJson<T>(url: string, options: FetchOptions = {}): Promise<T> {
+  return await fetchWithRetries<T>(url, options)
+}
+
+async function fetchWithRetries<T>(url: string, options: FetchOptions): Promise<T> {
   const doFetch = options.fetchImpl ?? fetch
   const attempts = options.attempts ?? ATTEMPTS
   const sleep = options.sleep ?? defaultSleep
