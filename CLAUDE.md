@@ -54,6 +54,11 @@ pnpm workspace. The paths below are relative to the repo root unless noted.
 - Every user-facing string gets i18n keys in **all five locales**
   (`shared/i18n-json/{en,fr,th,tlh,ar}.json`) - tlh is Klingon, keep it terse and
   in-character.
+- While iterating, run only the tests of what you changed, from `apps/web-nuxt`:
+  `pnpm exec vitest run --project unit <test file>` (`--project nuxt` for a
+  `*.nuxt.test.ts`). It takes about 8 seconds, against nearly 2 minutes for
+  `pnpm test:coverage`. The gate below still runs in full, once, on the final
+  committed tree.
 - The gate before any merge (run in `apps/web-nuxt`, e.g. `pnpm -C apps/web-nuxt
   typecheck`): `pnpm typecheck`, `pnpm test:coverage` (98% thresholds, enforced),
   `pnpm test:components`, `pnpm build`. The SSR/rollup build catches
