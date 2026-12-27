@@ -11,7 +11,7 @@ visible from the source alone. The stack itself is defined in
   state is in-process** (the WS hub, presence, viewer rooms, voice rooms, the
   route-level caches), which is why the deploy is single-instance. See
   [realtime.md](realtime.md) for what that state is.
-- `db` - Postgres 17. No published port: the app reaches it in-network.
+- `db` - Postgres 18. No published port: the app reaches it in-network.
 - `rustfs` (+ a one-shot `rustfs-init` to make the bucket) - S3-compatible blob
   storage for avatars and chat images. See [storage.md](storage.md).
 - `coturn` - TURN for peer-to-peer voice, behind the `voice` profile (both

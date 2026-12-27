@@ -1,6 +1,6 @@
 # Database
 
-Postgres 17 (`postgres:17.10-alpine` in `apps/web-nuxt/compose.yaml`) via Drizzle ORM (`drizzle-orm/node-postgres`). The schema is the
+Postgres 18 (`postgres:18.7-alpine` in `apps/web-nuxt/compose.yaml`) via Drizzle ORM (`drizzle-orm/node-postgres`). The schema is the
 source of truth; migrations are generated, never hand-written.
 
 ## Files and connection
