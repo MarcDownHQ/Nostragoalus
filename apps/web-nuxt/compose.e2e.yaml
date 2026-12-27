@@ -16,7 +16,7 @@ services:
     ports: !override
       - '127.0.0.1:5433:5432'
     volumes: !override
-      - nostragoalus_pgdata:/var/lib/postgresql/data
+      - nostragoalus_pgdata:/var/lib/postgresql
 
   rustfs:
     volumes: !override

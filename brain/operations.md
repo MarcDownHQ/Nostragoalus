@@ -80,8 +80,8 @@ otherwise viable here: its `child_process` honors `{shell:true}` so cycletls'
 
 | Service | Image | Role |
 |---|---|---|
-| `db` | postgres:17.10-alpine | Postgres (volume `nostragoalus_pgdata`, or the bind path in `NG_PGDATA_SOURCE`) |
-| `rustfs` | rustfs/rustfs | S3-compatible object storage (volume `nostragoalus_media`, or the bind path in `NG_MEDIA_SOURCE`) |
+| `db` | postgres:18.7-alpine | Postgres (volume `nostragoalus_pgdata`, or the bind path in `NG_PGDATA_SOURCE`) |
+| `rustfs` | rustfs/rustfs:1.1.0 | S3-compatible object storage (volume `nostragoalus_media`, or the bind path in `NG_MEDIA_SOURCE`) |
 | `rustfs-init` | pgsty/mc | one-shot bucket init (idempotent) |
 | `mc` | pgsty/mc | backup/restore client (profile `tools`) |
 | `coturn` | coturn/coturn:4.6.2-alpine | TURN relay for voice (profile `voice`); see [architecture/webrtc.md](architecture/webrtc.md) |
@@ -90,6 +90,10 @@ otherwise viable here: its `child_process` honors `{shell:true}` so cycletls'
 | `maildev` | maildev/maildev:2.2.1 | dev email catcher (dev overlay) |
 | `keycloak` | quay.io/keycloak/keycloak:26.0 | SSO IdP for the e2e suite (dev overlay, profile `e2e`) |
 | `app-bun` | nostragoalus-app:e2e-bun (`prod-bun` target) | the Bun app for `e2e-bun` (`compose.e2e-bun.yaml`, profile `e2e-bun`) |
+
+**Upgrading existing storage.** Before starting this Compose revision, stop writes and keep independent backups of the database and media. Rehearse on copies. For PostgreSQL 17, restore a final logical dump with roles and grants into a fresh 18.7 Alpine cluster. The volume root is explicitly `PGDATA=/var/lib/postgresql` in both the base and end-to-end stacks. An old cluster at that root will refuse startup. Verify row counts, sequences and migrations before switching the source. Keep the old source offline.
+
+For RustFS beta.8, check [1.1.0 layout requirements](https://github.com/rustfs/rustfs/releases/tag/1.1.0) before starting on a copy owned by UID 10001. Check bucket creation, previous avatars and chat images, uploads and signed URLs. Rehearse media backup and restore with the pinned client. Roll back with the previous images and untouched data copies together.
 
 **Data location.** `NG_PGDATA_SOURCE` / `NG_MEDIA_SOURCE` (unset = the named volumes;
 dev and CI leave them unset) swap the data mounts for bind paths, normally

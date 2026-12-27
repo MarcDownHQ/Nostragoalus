@@ -7,16 +7,17 @@ name: nostragoalus
 
 services:
   db:
-    image: postgres:17.10-alpine
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     restart: unless-stopped
     environment:
+      PGDATA: /var/lib/postgresql
       POSTGRES_USER: nostragoalus
       POSTGRES_PASSWORD: nostragoalus
       POSTGRES_DB: nostragoalus
     # No published port: the app reaches the db in-network as `db:5432`. Host
     # access (local `pnpm dev`, psql) is added by compose.dev.yaml, on loopback.
     volumes:
-      - ${NG_PGDATA_SOURCE:-nostragoalus_pgdata}:/var/lib/postgresql/data
+      - ${NG_PGDATA_SOURCE:-nostragoalus_pgdata}:/var/lib/postgresql
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U nostragoalus -d nostragoalus']
       interval: 5s
@@ -28,8 +29,7 @@ services:
   # Credentials default to rustfsadmin/rustfsadmin - override for a real deploy
   # via NUXT_STORAGE_S3_ACCESS_KEY_ID / _SECRET_ACCESS_KEY in .env.
   rustfs:
-    # Pinned by digest (rustfs is pre-1.0 beta; :latest would drift on a pull).
-    image: rustfs/rustfs:1.0.0-beta.8@sha256:fa19210ac4697c79d7ccca1ec9b0eb91aebacc6691991ffb14014bb3c67e6cc3
+    image: rustfs/rustfs:1.1.0@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
     restart: unless-stopped
     environment:
       RUSTFS_ACCESS_KEY: ${NUXT_STORAGE_S3_ACCESS_KEY_ID:-rustfsadmin}

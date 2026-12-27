@@ -50,7 +50,7 @@ Sources of truth: `apps/web-nuxt/package.json`, `pnpm-workspace.yaml`,
 
 ## Data
 
-- **Postgres 17** (Docker `postgres:17.10-alpine`).
+- **Postgres 18** (Docker `postgres:18.7-alpine`).
 - **Drizzle ORM** 0.45.2 (`drizzle-orm/node-postgres`), **drizzle-kit** 0.31.10.
 - **pg** 8.23.0 (single `pg.Pool`).
 - Schema changes go through `apps/web-nuxt/db/app-schema.ts` + `pnpm db:generate` - never
